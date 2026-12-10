@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-11",
+  "producer": "codex",
+  "run_id": "launch",
+  "outcome": "partial",
+  "channels": [
+    "m.thepaper.cn",
+    "www.sina.cn",
+    "shss.hkust.edu.hk",
+    "forgehacks-december-2026.devpost.com",
+    "meetguang.com",
+    "www.1zhengji.com",
+    "www.zjmtcn.com"
+  ],
+  "note": "建站首轮核验集中于有公开奖金的写作征集，收录两项已找到主办方公告的机会。",
+  "items": [
+    {
+      "url": "https://m.thepaper.cn/newsDetail_forward_34024000",
+      "same_as": null,
+      "title": "澎湃·镜相第四届非虚构写作大赛",
+      "summary": "面向真实可考的非虚构写作，主题为“让世界理解世界”。需保留采访等一手材料供核查，投稿格式见主办方公告。",
+      "pool": "prize",
+      "category": "writing",
+      "region": "线上投稿",
+      "pay": {
+        "type": "prize",
+        "terms": "最高一项 10 万元人民币，优秀奖每项 5,000 元"
+      },
+      "deadline": "2027-02-28",
+      "status": "open",
+      "checked_at": "2026-12-10T20:58:13Z",
+      "evidence": "澎湃新闻发布的启动公告列出主题、投稿方式、截止日期和各奖项奖金。"
+    },
+    {
+      "url": "https://www.sina.cn/news/detail/5348820013812221.html",
+      "same_as": null,
+      "title": "第十届冷湖科幻文学奖",
+      "summary": "面向全国征集中短篇科幻小说，作品须包含冷湖元素。短篇 0.5 万至 1.5 万字，中篇 3 万至 5 万字。",
+      "pool": "prize",
+      "category": "writing",
+      "region": "中国大陆 · 线上投稿",
+      "pay": {
+        "type": "prize",
+        "terms": "短篇一等奖 5 万元，中篇一等奖 8 万元人民币"
+      },
+      "deadline": "2027-01-01",
+      "status": "open",
+      "checked_at": "2026-12-10T20:58:13Z",
+      "evidence": "八光分文化认证账号的征文公告明确了字数、奖项、投稿方式和征集截止日。"
+    }
+  ]
+}

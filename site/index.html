@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="搜索与核验真实有偿机会，保留每日搜索日志和历史记录。">
+  <title>变现机会雷达</title>
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <header class="top">
+    <div class="shell top-inner">
+      <a class="wordmark" href="#opportunities">变现机会雷达</a>
+      <nav aria-label="页面导航">
+        <a href="#opportunities">机会</a><a href="#archive">日志</a><a href="#sources">来源</a>
+      </nav>
+    </div>
+  </header>
+  <main class="shell">
+    <section class="intro" aria-labelledby="title">
+      <p class="date" id="today"></p>
+      <h1 id="title">变现机会雷达</h1>
+      <p class="intro-text">追踪有偿委托、现金奖项与有公开需求的长期机会。</p>
+      <dl class="stats" id="stats" aria-label="总览统计"></dl>
+      <p class="updated" id="freshness" role="status">正在读取公开数据…</p>
+    </section>
+    <section id="opportunities" class="panel" aria-labelledby="opportunity-title">
+      <div class="section-title"><h2 id="opportunity-title">机会档案</h2><span id="count" class="count" aria-live="polite"></span></div>
+      <form id="filters">
+        <label class="search">搜索<input id="query" type="search" placeholder="搜索标题、摘要、地区或来源"></label>
+        <label>范围<select id="view"><option value="all">全部</option><option value="open">可参与</option><option value="uncertain">待确认</option><option value="archive">已归档</option></select></label>
+        <label>机会池<select id="pool"><option value="">全部机会池</option></select></label>
+        <label>类别<select id="category"><option value="">全部类别</option></select></label>
+        <label>排序<select id="sort"><option value="recent">最近核验</option><option value="deadline">截止日期</option></select></label>
+        <button type="reset">重置</button>
+      </form>
+      <div id="results"></div>
+    </section>
+    <section id="archive" class="panel" aria-labelledby="archive-title">
+      <div class="section-title"><h2 id="archive-title">每日搜索日志</h2><label>月份 <select id="month"><option value="">全部月份</option></select></label></div>
+      <div id="days"></div>
+    </section>
+    <section id="sources" class="panel" aria-labelledby="source-title">
+      <div class="section-title"><h2 id="source-title">来源渠道</h2></div>
+      <div id="channels"></div>
+    </section>
+  </main>
+  <footer class="shell">日期按北京时间显示 · 参与资格及报酬以原始公告为准</footer>
+</body>
+</html>
