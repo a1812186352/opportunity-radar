@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-11",
+  "producer": "chatgpt",
+  "run_id": "daily",
+  "outcome": "partial",
+  "channels": [
+    "news.hangzhou.com.cn",
+    "news.cnnb.com.cn",
+    "shss.hkust.edu.hk",
+    "genhacks-open.devpost.com",
+    "forgehacks-december-2026.devpost.com",
+    "help.devpost.com",
+    "jams.shippedby.app",
+    "github.com"
+  ],
+  "note": "核验写作征集、线上黑客松和开源需求。暂未找到符合要求的已核实小单，两项比赛保留待核实条件。",
+  "items": [
+    {
+      "url": "https://news.hangzhou.com.cn/zjnews/content/2026-11/19/content_9373982.htm",
+      "same_as": null,
+      "title": "2027 宁波银行·天 e 网络文学大赛",
+      "summary": "综合和宁波海洋文化两条赛道，均须原创完结网文。文学作品禁用 AI 生成。获奖作品须签署五年非独家版权协议。",
+      "pool": "prize",
+      "category": "writing",
+      "region": "面向全国和海外创作者 · 线上",
+      "pay": {
+        "type": "prize",
+        "terms": "每赛道一部作品，税前基础奖金 30 万元人民币，另有最高 20 万元条件性专项基金"
+      },
+      "deadline": "2027-08-31",
+      "status": "open",
+      "checked_at": "2026-12-10T21:02:57Z",
+      "evidence": "承办方甬派发布的征稿启事列明参与对象、截稿日、两赛道奖金分配和版权条件。"
+    },
+    {
+      "url": "https://shss.hkust.edu.hk/news/hkust-literary-award",
+      "same_as": null,
+      "title": "香港科技大学文学奖",
+      "summary": "设小说、散文、诗歌与 AI 小说实验组，每人限投一项。常规组需签署无 AI 辅助写作声明。公告未明确内地作者报名与领奖条件。",
+      "pool": "prize",
+      "category": "writing",
+      "region": "香港 · 线上投稿，内地资格待核",
+      "pay": {
+        "type": "prize",
+        "terms": "小说首奖 3 万港元，AI 实验文学首奖 2 万港元，散文及诗歌首奖各 1 万港元"
+      },
+      "deadline": "2026-12-31",
+      "status": "uncertain",
+      "checked_at": "2026-12-10T21:02:57Z",
+      "evidence": "香港科技大学人文社会科学学院公告列出奖项、字数、人工或 AI 写作要求、投稿方式及截稿日。"
+    },
+    {
+      "url": "https://genhacks-open.devpost.com/",
+      "same_as": null,
+      "title": "GenHacks 学生线上黑客松",
+      "summary": "面向 13 岁及以上学生，可单人参赛，可使用已披露的 AI 工具和开源组件。北京时间 12 月 27 日 06:00 截止，内地获奖者的收款方式待核。",
+      "pool": "prize",
+      "category": "software",
+      "region": "国际 · 线上，内地收款待核",
+      "pay": {
+        "type": "prize",
+        "terms": "总现金奖池 1,050 加元，第一名现金 500 加元"
+      },
+      "deadline": "2026-12-27",
+      "status": "uncertain",
+      "checked_at": "2026-12-10T21:02:57Z",
+      "evidence": "主办方 Devpost 页面公布现金奖与提交截止时间。官方规则列明学生资格、允许工具与作品权益。"
+    }
+  ]
+}
