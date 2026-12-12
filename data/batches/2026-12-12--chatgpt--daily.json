@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-12",
+  "producer": "chatgpt",
+  "run_id": "daily",
+  "outcome": "partial",
+  "channels": [
+    "a1812186352.github.io",
+    "github.com",
+    "cosmohacks.devpost.com",
+    "forgehacks-december-2026.devpost.com",
+    "jams.shippedby.app",
+    "aihackathon.app",
+    "meetguang.com",
+    "www.sina.cn",
+    "www.ctdsb.net",
+    "zgshige.com",
+    "www.upwork.com",
+    "support.upwork.com",
+    "v2ex.com",
+    "www.leshan.gov.cn",
+    "hum.wzu.edu.cn",
+    "zjmtcn.com"
+  ],
+  "note": "公开数据接口读取失败，已对照12月11日批次；未完成全量查重。部分投稿与Upwork任务原页无法打开，仅列已核实主办方公告；未确认新的现金流小单。",
+  "items": [
+    {
+      "url": "https://www.sina.cn/news/detail/5369526259813617.html",
+      "same_as": null,
+      "title": "一句话叫响荆州——城市文旅宣传口号征集",
+      "summary": "面向全国征集文旅宣传口号。主口号不超过12字，附200字以内创意阐述，须原创且未公开发表。",
+      "pool": "prize",
+      "category": "writing",
+      "region": "湖北荆州 · 全国线上",
+      "pay": {
+        "type": "prize",
+        "terms": "直接采用奖人民币50000元，可空缺；优秀创意奖5名各5000元"
+      },
+      "deadline": "2026-12-25",
+      "status": "open",
+      "checked_at": "2026-12-12T05:12:38Z",
+      "evidence": "荆州市文旅局认证官方微博确认活动与最高奖金；极目新闻11月29日报道征集要求、奖金，征集信息页列明截稿日。"
+    },
+    {
+      "url": "https://cosmohacks.devpost.com/",
+      "same_as": null,
+      "title": "Cosmo Hacks 2026 学生线上黑客松",
+      "summary": "面向13岁以上学生，单人或最多四人组队，免费参加，围绕学生及社区生活制作应用、网页、游戏等。允许披露AI使用。北京时间2027年1月19日06:00截止。",
+      "pool": "prize",
+      "category": "software",
+      "region": "国际 · 线上，内地收款待核",
+      "pay": {
+        "type": "prize",
+        "terms": "公告正文确认现金奖池至少700美元，其他赞助权益另计"
+      },
+      "deadline": "2027-01-19",
+      "status": "uncertain",
+      "checked_at": "2026-12-12T05:12:38Z",
+      "evidence": "主办方Devpost页面公布学生资格、现金奖池、免费参赛、主题、AI披露要求与中部时间截止时点；中国大陆领奖方式待核。"
+    },
+    {
+      "url": "https://forgehacks-december-2026.devpost.com/",
+      "same_as": null,
+      "title": "ForgeHacks December 2026 学生AI黑客松",
+      "summary": "免费线上赛，全球在校学生可单人或最多四人组队，允许AI编程工具，主要开发须在比赛期间完成。提交代码和视频，团队保留知识产权。北京时间12月28日01:00截止。",
+      "pool": "prize",
+      "category": "software",
+      "region": "国际 · 线上，内地收款待核",
+      "pay": {
+        "type": "prize",
+        "terms": "第一名实际现金93美元，其他主要为赞助额度及会员权益"
+      },
+      "deadline": "2026-12-28",
+      "status": "uncertain",
+      "checked_at": "2026-12-12T05:12:38Z",
+      "evidence": "主办方奖项正文明确首奖现金93美元，二三等奖现金为零；规则确认免费、学生资格、AI使用及版权许可。"
+    }
+  ]
+}
