@@ -18,4 +18,9 @@
 
 ## 定时任务接入指令
 
-读 GitHub 仓库 a1812186352/opportunity-radar 的 docs/DATA_PROTOCOL.md、docs/AGENTS.md，并对照网站 https://a1812186352.github.io/opportunity-radar/data.json 查重。每轮调研保留原有中文简报；另外通过 GitHub 的创建文件工具向 main 新建一个只含公开信息的 JSON 批次。以北京时间日期和固定运行标识 daily 命名 data/batches/YYYY-MM-DD--chatgpt--daily.json，producer 填 chatgpt。先读同一路径，已存在同一轮即视为重试并复用现有提交，严禁覆盖或重复补录。机会记录用原始公开 HTTPS 页面和本轮实际核验的 UTC 时间，写进官网可支持的公开事实。删除 URL 中跟踪参数、片段和凭据；排除任何个人资料、直接联系方式、投递记录、评价用户是否适合的信息及私信。没有有效结果也写空批次，区分 complete、partial、failed。GitHub 需要用户批准、权限不足或校验失败时，请在简报注明入库失败和错误要点，并附符合协议的公开 JSON 以便补录。返回提交 SHA；确认 Pages data.json（日誌字段 archives）出现对应批次后才报告已发布，若部署尚未结束则报告已提交、部署待验证。除这个批次文件外不更改任何文件。
+每轮保留原有中文报告，并实际调用可用的网页搜索与 GitHub 工具。可用工具和返回结果以本轮工具调用为准。仓库为 a1812186352/opportunity-radar，分支为 main，只允许新增本轮 data/batches/YYYY-MM-DD--chatgpt--daily.json。日期用北京时间。读 docs/DATA_PROTOCOL.md 与 docs/AGENTS.md，按以下步骤执行。
+
+1. 用 GitHub 读取当日批次路径。仅明确的 NOT_FOUND 或 HTTP 404 视为尚未写入，认证、工具不可用与超时单独记录。已存在则复用，无论本轮查出多少机会都不覆盖。遇到创建冲突再读一次同路径，核对后报告已存在或冲突。每轮仍独立搜索，可继续返回中文报告。
+2. 用 GitHub 读取 https://api.github.com/repos/a1812186352/opportunity-radar/branches/main 取得完整提交 SHA。尝试读取 https://a1812186352.github.io/opportunity-radar/history.json ，只接受 schema_version=1、revision 与 GitHub SHA 完全一致且含 batches 和 opportunities 数组的 JSON。HTTP 失败、网页工具不读 JSON、缺字段或版本落后时，改用 GitHub 读取 https://api.github.com/repos/a1812186352/opportunity-radar/git/trees/<SHA>?recursive=1 。在同一 ref=<SHA> 下读取 data/batches/ 的全部 JSON，忽略 .gitkeep；树截断时改用 GitHub Contents 目录枚举。逐条对照所有历史 URL、same_as、标题和可用的 source_item_id。文件漏读、列表截断未恢复或没取得 SHA，只能报告历史读取不完整；需要历史比对而无法完成时，只提交空的 partial 批次，报告可待补录的公开线索。
+3. 搜索失败用 failed、部分成功用 partial、完成且无合格机会用 complete 加空 items。说明是工具未提供、访问失败、历史不全、确实无符合条件的结果或其他原因。查重时合并同一有偿需求的多个链接或同一订单内的多个角色。仅当原始公开列表含稳定项目编号且确实代表不同机会，使用可选 source_item_id，后续重查保留该编号；已有无编号档案继续沿用原标识。跨站同一需求只有核实一致才填 same_as。写入前检查只含公开事实，排除个人资料、联系方式、私人投递及收款记录；UTC 核验时刻与北京时间批次日期应匹配。GitHub 写入失败时在简报附公开 JSON 供补录，保留真实错误信息，不声称已入库。
+4. 简报分开写搜索状态、历史读取来源及完整性、GitHub 提交 SHA、Pages 发布状态。线上 JSON 有对应批次，或 GitHub Actions 已成功完成 Verify public snapshot 且其核验的 Git 修订树中确有该批次时，报告已发布。用 GitHub 查提交的 push workflow runs、作业和日志。队列中、只观察到提交成功、工具读不到 Pages 且云端核验尚不可查，均报告“已提交，发布待验证”；有明确失败结论时附 Actions 链接。被合并的部署可用更新的成功核验和包含该批次的快照确认，不重复提交。

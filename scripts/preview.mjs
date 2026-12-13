@@ -5,6 +5,7 @@ const files = new Map([
   ['/', ['index.html', 'text/html']], ['/index.html', ['index.html', 'text/html']],
   ['/style.css', ['style.css', 'text/css']], ['/app.js', ['app.js', 'text/javascript']],
   ['/model.js', ['model.js', 'text/javascript']], ['/data.json', ['data.json', 'application/json']],
+  ['/history.json', ['history.json', 'application/json']],
 ])
 const port = Number(process.env.RADAR_PORT ?? 4173)
 createServer(async (request, response) => {

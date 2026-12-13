@@ -1,10 +1,12 @@
 import assert from 'node:assert/strict'
+import { createHash } from 'node:crypto'
 import { mkdtemp, mkdir, writeFile, cp, readFile, rm } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { test } from 'node:test'
 import { build, canonicalUrl, validateBatch } from './build.mjs'
 import { effectiveStatus, filterOpportunities, statistics, todayInShanghai } from '../site/model.js'
+import { checkDailyBatch, verifyPages } from './verify-pages.mjs'
 
 const item = {
   url: 'https://example.org/posts/7?utm_source=agent#details', same_as: null, title: '小程序测试任务',
@@ -58,10 +60,55 @@ test('immutable batches build deduplicated records, history, logs and sources', 
   assert.deepEqual(data.sources.map(source => [source.host, source.searches, source.opportunities]),
     [['example.org', 2, 0], ['news.example.org', 0, 1]])
   assert.deepEqual(JSON.parse(await readFile(join(output, 'data.json'), 'utf8')), data)
+  const index = JSON.parse(await readFile(join(output, 'history.json'), 'utf8'))
+  assert.equal(index.revision, 'second')
+  assert.deepEqual(index.batches, ['2026-12-12--dot--check.json', firstName])
+  assert.deepEqual(index.opportunities[0].references.map(ref => ref.url),
+    ['https://news.example.org/jobs/7', 'https://example.org/posts/7'])
   next.items[0].same_as = 'https://example.org/unseen'
   await writeFile(join(input, '2026-12-12--dot--check.json'), JSON.stringify(next))
   await assert.rejects(build(root, output), /same_as/)
   assert.equal(JSON.parse(await readFile(join(output, 'data.json'), 'utf8')).revision, 'second')
+})
+
+test('keeps separate public listings on the same page and deduplicates each across runs', async t => {
+  const root = await mkdtemp(join(tmpdir(), 'radar-listings-'))
+  t.after(() => rm(root, { force: true, recursive: true }))
+  const input = join(root, 'data', 'batches')
+  await mkdir(input, { recursive: true })
+  await cp(new URL('../site', import.meta.url), join(root, 'site'), { recursive: true })
+  const first = { ...item, source_item_id: 'listing-3299' }
+  const other = { ...item, source_item_id: 'listing-3340' }
+  const observed = { ...first, checked_at: '2026-12-12T03:00:00Z', status: 'closed' }
+  const fresh = { ...batch, date: '2026-12-12', items: [observed] }
+  await writeFile(join(input, firstName), JSON.stringify({ ...batch, items: [first, other] }))
+  await writeFile(join(input, '2026-12-12--chatgpt--daily.json'), JSON.stringify(fresh))
+  const data = await build(root, join(root, 'dist'), 'test')
+  assert.equal(data.opportunities.length, 2)
+  assert.deepEqual(data.opportunities.map(o => [o.source_item_id, o.history.length]), [['listing-3299', 2], ['listing-3340', 1]])
+  assert.throws(() => validateBatch({ ...batch, items: [first, first] }, firstName), /Duplicate source identity/)
+  assert.throws(() => validateBatch({ ...batch, items: [{ ...first, source_item_id: 'hidden contact' }] }, firstName), /source item ID/)
+})
+
+test('verifies served files, retries stale CDN bytes and distinguishes a missing daily batch', async () => {
+  const types = { 'index.html': 'text/html', 'app.js': 'application/javascript', 'model.js': 'text/javascript',
+    'style.css': 'text/css', 'data.json': 'application/json', 'history.json': 'application/json' }
+  const body = '{"revision":"test"}'
+  const expected = { revision: 'test', assets: Object.fromEntries(Object.keys(types).map(
+    file => [file, createHash('sha256').update(body).digest('hex')])) }
+  let calls = 0
+  const fetcher = async url => {
+    const file = url.pathname.split('/').at(-1)
+    const stale = calls++ < Object.keys(types).length && file === 'data.json'
+    return new Response(stale ? '{"revision":"old"}' : body, { headers: { 'content-type': types[file] } })
+  }
+  await verifyPages('https://example.org/site/', expected, { fetcher, attempts: 2, interval: 0 })
+  assert.equal(calls, 12)
+  await assert.rejects(verifyPages('https://example.org/site/', expected,
+    { fetcher: async () => new Response('unavailable', { status: 503 }) }), /do not match/)
+  assert.throws(() => checkDailyBatch({ archives: [] }, batch.date), /Missing daily/)
+  assert.throws(() => checkDailyBatch({ archives: [{ file: firstName, outcome: 'failed' }] }, batch.date), /Search reported failed/)
+  assert.equal(checkDailyBatch({ archives: [{ file: firstName, outcome: 'partial' }] }, batch.date).outcome, 'partial')
 })
 
 test('searches Chinese substrings and combines filters, expiry, sorting and statistics', () => {

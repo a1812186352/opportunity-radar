@@ -1,6 +1,6 @@
 # 变现机会雷达
 
-[公开网站](https://a1812186352.github.io/opportunity-radar/) · [公开 JSON](https://a1812186352.github.io/opportunity-radar/data.json) · [部署记录](https://github.com/a1812186352/opportunity-radar/actions)
+[公开网站](https://a1812186352.github.io/opportunity-radar/) · [公开 JSON](https://a1812186352.github.io/opportunity-radar/data.json) · [历史查重索引](https://a1812186352.github.io/opportunity-radar/history.json) · [部署与巡检记录](https://github.com/a1812186352/opportunity-radar/actions)
 
 搜索真实有偿需求，保留搜索过程、来源和逐次核验记录。网站支持中文关键词、机会池、类别、当前状态、截止日期排序、月份归档和基础统计。
 
@@ -22,6 +22,7 @@ npm run preview
 2. 每次运行写一个独立批次到 `data/batches/`。Git commit 保留作者、变更内容和时间。
 3. `main` 收到提交后，GitHub Actions 运行测试并验证所有批次，再重建机会档案、搜索日志和来源表。连续提交时重新读取主分支最新快照。
 4. Pages 发布前一次成功构建的版本，直至新构建部署完成。对照线上 `data.json` 的 `revision` 和 `archives[].file` 确认入库。
+5. Actions 发布后从公网复核页面和数据文件，比较哈希。每天北京时间 11:30 有只读巡检，核对当日任务批次及线上快照。工作流也可用 `audit_only` 手动运行巡检。
 
 [数据协议](docs/DATA_PROTOCOL.md) · [Agent 操作说明](docs/AGENTS.md) · [验收与运维](docs/VERIFICATION.md)
 

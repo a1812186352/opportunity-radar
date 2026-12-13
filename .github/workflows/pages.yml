@@ -3,14 +3,26 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      audit_only:
+        description: Verify today's search and public snapshot without deploying
+        type: boolean
+        default: false
+  schedule:
+    - cron: '30 3 * * *'
 permissions:
   contents: read
+env:
+  RADAR_PAGES_URL: https://a1812186352.github.io/opportunity-radar/
 concurrency:
-  group: pages
+  group: ${{ (github.event_name == 'schedule' || inputs.audit_only) && 'radar-health' || 'pages' }}
   cancel-in-progress: false
 jobs:
   build:
+    if: github.event_name != 'schedule' && !inputs.audit_only
     runs-on: ubuntu-latest
+    outputs:
+      revision: ${{ steps.snapshot.outputs.revision }}
     steps:
       - uses: actions/checkout@v5
         with:
@@ -20,7 +32,11 @@ jobs:
         with:
           node-version: '22'
       - run: npm test
-      - run: RADAR_REVISION=$(git rev-parse HEAD) npm run build
+      - id: snapshot
+        run: |
+          revision=$(git rev-parse HEAD)
+          echo "revision=$revision" >> "$GITHUB_OUTPUT"
+          RADAR_REVISION=$revision npm run build
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
@@ -36,3 +52,33 @@ jobs:
     steps:
       - uses: actions/deploy-pages@v4
         id: release
+  verify:
+    name: Verify public snapshot
+    needs: [build, deploy]
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ needs.build.outputs.revision }}
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+      - run: RADAR_REVISION=$(git rev-parse HEAD) npm run build
+      - run: node scripts/verify-pages.mjs
+  health:
+    name: Check daily search and Pages
+    if: github.event_name == 'schedule' || inputs.audit_only
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+      - run: RADAR_REVISION=$(git rev-parse HEAD) npm run build
+      - run: node scripts/verify-pages.mjs --daily

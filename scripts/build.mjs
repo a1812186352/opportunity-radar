@@ -53,7 +53,14 @@ export function canonicalUrl(value) {
 }
 
 function validateItem(item, date) {
-  fields(item, ['url', 'same_as', 'title', 'summary', 'pool', 'category', 'region', 'pay', 'deadline', 'status', 'checked_at', 'evidence'])
+  const keys = ['url', 'same_as', 'title', 'summary', 'pool', 'category', 'region', 'pay', 'deadline', 'status', 'checked_at', 'evidence']
+  if (item && Object.hasOwn(item, 'source_item_id')) {
+    keys.push('source_item_id')
+    publicText(item.source_item_id, 80)
+    check(typeof item.source_item_id === 'string' && /^[a-z0-9][a-z0-9_-]{0,79}$/.test(item.source_item_id),
+      'Invalid public source item ID')
+  }
+  fields(item, keys)
   canonicalUrl(item.url)
   if (item.same_as !== null) canonicalUrl(item.same_as)
   publicText(item.title, 100)
@@ -75,6 +82,10 @@ function validateItem(item, date) {
   check(todayInShanghai(new Date(item.checked_at)) === date, 'checked_at outside batch date')
 }
 
+function sourceIdentity(url, itemId) {
+  return itemId === undefined ? url : `${url}#source_item_id=${itemId}`
+}
+
 export function validateBatch(batch, filename) {
   fields(batch, ['schema_version', 'date', 'producer', 'run_id', 'outcome', 'channels', 'note', 'items'])
   check(batch.schema_version === 1, 'Unsupported schema version')
@@ -94,9 +105,9 @@ export function validateBatch(batch, filename) {
   batch.items.forEach((item, index) => {
     try {
       validateItem(item, batch.date)
-      const url = canonicalUrl(item.url)
-      check(!seen.has(url), 'Duplicate canonical URL in batch')
-      seen.add(url)
+      const key = sourceIdentity(canonicalUrl(item.url), item.source_item_id)
+      check(!seen.has(key), 'Duplicate source identity in batch')
+      seen.add(key)
     } catch (error) {
       throw new Error(`Item ${index + 1}: ${error.message}`)
     }
@@ -138,15 +149,19 @@ export async function build(root, output, revision = null) {
   for (const observation of observations) {
     const { same_as, ...fields } = observation
     const url = canonicalUrl(fields.url)
-    const existing = aliases.get(url)
-    const target = same_as === null ? null : aliases.get(canonicalUrl(same_as))
+    const key = sourceIdentity(url, fields.source_item_id)
+    const existing = aliases.get(key)
+    const target = same_as === null ? null : aliases.get(sourceIdentity(canonicalUrl(same_as), fields.source_item_id))
     check(same_as === null || target, `${fields.batch}: same_as must reference an earlier observation`)
     check(!existing || !target || existing === target, `${fields.batch}: two existing opportunities need manual review`)
-    const identity = existing ?? target ?? url
-    aliases.set(url, identity)
+    const identity = existing ?? target ?? key
+    aliases.set(key, identity)
     const item = { ...fields, url }
     if (!records.has(identity)) records.set(identity, [])
-    records.get(identity).push(item)
+    const history = records.get(identity)
+    check(!history.some(event => event.batch === fields.batch),
+      `${fields.batch}: multiple observations of the same opportunity`)
+    history.push(item)
   }
   const opportunities = [...records].map(([identity, history]) => {
     const last = history.at(-1)
@@ -163,7 +178,20 @@ export async function build(root, output, revision = null) {
     await cp(join(root, 'site', name), join(output, name))
   }
   const data = { schema_version: 1, revision, opportunities, archives: archives.reverse(), sources: [...sources.values()].sort((a, b) => a.host.localeCompare(b.host)) }
+  const historyIndex = {
+    schema_version: 1, revision,
+    batches: data.archives.map(batch => batch.file),
+    opportunities: opportunities.map(item => ({
+      id: item.id, status: item.status, deadline: item.deadline,
+      references: [...new Map(item.history.map(event => {
+        const reference = { url: event.url, title: event.title }
+        if (event.source_item_id !== undefined) reference.source_item_id = event.source_item_id
+        return [JSON.stringify(reference), reference]
+      })).values()],
+    })),
+  }
   await writeFile(join(output, 'data.json'), JSON.stringify(data) + '\n')
+  await writeFile(join(output, 'history.json'), JSON.stringify(historyIndex) + '\n')
   return data
 }
 
