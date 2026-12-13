@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-13",
+  "producer": "chatgpt",
+  "run_id": "daily",
+  "outcome": "partial",
+  "channels": [
+    "a1812186352.github.io",
+    "www.upwork.com",
+    "www.lehezhuan.com",
+    "zjmtcn.com",
+    "syntax-hacks-2026.devpost.com",
+    "cosmohacks.devpost.com",
+    "forgehacks-december-2026.devpost.com",
+    "codethecure-winter-hackathon.devpost.com",
+    "hackthecure.devpost.com"
+  ],
+  "note": "搜索取得具体付费招募索引，但部分原页无法直接打开，名额及付款条件待确认；公开数据接口不可访问，全量查重未完成。",
+  "items": []
+}
