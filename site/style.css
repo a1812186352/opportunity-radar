@@ -55,3 +55,18 @@ footer { padding: 6px 0 24px; }
   .stats div:nth-child(3) { border-left: 0; }
   .stats div:nth-child(n+3) { border-top: 1px solid #ccdcca; }
 }
+
+.quick-views { display: flex; gap: 8px; flex-wrap: wrap; margin: 0 0 6px; }
+.quick-views [aria-pressed="true"] { color: white; background: var(--green); border-color: var(--green); }
+.quick-views button:disabled { opacity: .55; cursor: default; }
+.view-note { margin: 0 0 14px; }
+.badge.review { color: #614512; background: #f6ebcf; }
+.entry-actions { display: flex; flex-wrap: wrap; gap: 8px 18px; align-items: center; margin-block: 10px; }
+.entry-actions label { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 7px; }
+.entry-actions select { max-width: 100%; }
+.review-checklist { margin: 8px 0; }
+#personal-status:empty { display: none; }
+@media (max-width: 540px) {
+  nav { gap: 4px 10px; flex-wrap: wrap; justify-content: flex-end; }
+  .wordmark { flex-shrink: 0; }
+}

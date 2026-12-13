@@ -5,7 +5,7 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { test } from 'node:test'
 import { build, canonicalUrl, validateBatch } from './build.mjs'
-import { effectiveStatus, filterOpportunities, statistics, todayInShanghai } from '../site/model.js'
+import { effectiveStatus, filterOpportunities, readPersonalProgress, reviewReasons, savePersonalProgress, statistics, todayInShanghai } from '../site/model.js'
 import { checkDailyBatch, verifyPages } from './verify-pages.mjs'
 
 const item = {
@@ -124,4 +124,38 @@ test('searches Chinese substrings and combines filters, expiry, sorting and stat
   assert.equal(effectiveStatus(active, '2026-12-20'), 'open')
   assert.equal(effectiveStatus(active, '2026-12-21'), 'expired')
   assert.deepEqual(statistics({ opportunities: [active, expired], archives: [batch, batch], sources: [] }, today).map(([, n]) => n), [2, 1, 1, 0])
+})
+
+test('review queue includes uncertain or stale public observations and excludes archives', () => {
+  const today = '2026-12-13'
+  const checked_at = '2026-12-06T15:59:00Z'
+  const stale = { ...item, id: 'old', checked_at }
+  const fresh = { ...item, id: 'fresh', checked_at: '2026-12-06T16:00:00Z' }
+  const uncertain = { ...fresh, id: 'uncertain', status: 'uncertain' }
+  const expired = { ...stale, id: 'expired', deadline: '2026-12-12' }
+  const closed = { ...stale, id: 'closed', status: 'closed' }
+  const filters = { query: '', view: 'review', pool: '', category: '', sort: 'recent' }
+  assert.deepEqual(reviewReasons(stale, today), ['距上次核验已满 7 天'])
+  assert.deepEqual(reviewReasons(uncertain, today), ['资格或报酬待确认'])
+  assert.deepEqual(filterOpportunities([stale, fresh, uncertain, expired, closed], filters, today), [uncertain, stale])
+  assert.deepEqual(filterOpportunities([stale, fresh, uncertain, expired, closed], { ...filters, view: 'archive' }, today), [closed, expired])
+})
+
+test('personal progress is explicit, persisted by ID, clearable and independent of public status', () => {
+  let saved = null
+  const storage = { getItem: () => saved, setItem: (_, data) => { saved = data } }
+  const progress = readPersonalProgress(storage)
+  const publicItem = { ...item, id: 'jingzhou-demo' }
+  assert.equal(progress[publicItem.id], undefined)
+  assert.equal(savePersonalProgress(storage, progress, publicItem.id, 'draft'), true)
+  assert.equal(readPersonalProgress(storage)[publicItem.id], 'draft')
+  assert.equal(savePersonalProgress(storage, progress, publicItem.id, 'submitted'), true)
+  assert.equal(readPersonalProgress(storage)[publicItem.id], 'submitted')
+  assert.equal(effectiveStatus(publicItem, '2026-12-12'), 'open')
+  assert.equal(savePersonalProgress(storage, progress, publicItem.id, 'not-allowed'), false)
+  assert.equal(savePersonalProgress({ setItem: () => { throw new Error('unavailable') } }, progress, publicItem.id, ''), false)
+  assert.equal(progress[publicItem.id], 'submitted')
+  assert.equal(savePersonalProgress(storage, progress, publicItem.id, ''), true)
+  assert.equal(readPersonalProgress(storage)[publicItem.id], undefined)
+  assert.equal(Object.keys(readPersonalProgress({ getItem: () => '{bad json' })).length, 0)
 })

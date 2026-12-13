@@ -20,6 +20,55 @@ export function effectiveStatus(item, today) {
   return item.status
 }
 
+export const personalStatuses = Object.freeze({
+  tracking: '在关注', draft: '稿件完成 · 待投稿', submitted: '已投稿 · 等结果',
+  successful: '已通过 · 待后续', finished: '已结束',
+})
+
+const personalKey = 'opportunity-radar:personal-status:v1'
+const validProgress = value => Object.hasOwn(personalStatuses, value)
+const validId = id => typeof id === 'string' && /^[a-z0-9-]{1,80}$/.test(id)
+
+export function readPersonalProgress(storage) {
+  try {
+    const data = JSON.parse(storage.getItem(personalKey) ?? '{}')
+    if (!data || typeof data !== 'object' || Array.isArray(data)) return Object.create(null)
+    return Object.assign(Object.create(null), Object.fromEntries(
+      Object.entries(data).filter(([id, value]) => validId(id) && validProgress(value)),
+    ))
+  } catch {
+    return Object.create(null)
+  }
+}
+
+export function savePersonalProgress(storage, progress, id, value) {
+  if (!validId(id) || (value !== '' && !validProgress(value))) return false
+  const next = { ...progress }
+  if (value) next[id] = value
+  else delete next[id]
+  try {
+    storage.setItem(personalKey, JSON.stringify(next))
+  } catch {
+    return false
+  }
+  if (value) progress[id] = value
+  else delete progress[id]
+  return true
+}
+
+export function reviewReasons(item, today) {
+  const status = effectiveStatus(item, today)
+  if (status === 'closed' || status === 'expired') return []
+  const reasons = []
+  if (status === 'uncertain') reasons.push('资格或报酬待确认')
+  const checked = new Date(item.checked_at)
+  if (Number.isFinite(checked.getTime())) {
+    const age = (Date.parse(today) - Date.parse(todayInShanghai(checked))) / 86_400_000
+    if (age >= 7) reasons.push('距上次核验已满 7 天')
+  }
+  return reasons
+}
+
 export function filterOpportunities(items, filters, today) {
   const terms = filters.query.normalize('NFKC').toLocaleLowerCase().trim().split(/\s+/).filter(Boolean)
   const matches = items.filter(item => {
@@ -27,7 +76,7 @@ export function filterOpportunities(items, filters, today) {
     const view = ['closed', 'expired'].includes(status) ? 'archive' : status
     const searchable = [item.title, item.summary, item.region, item.url,
       categories[item.category], pools[item.pool], item.pay?.terms].join(' ').normalize('NFKC').toLocaleLowerCase()
-    return (filters.view === 'all' || view === filters.view) &&
+    return (filters.view === 'all' || view === filters.view || (filters.view === 'review' && reviewReasons(item, today).length > 0)) &&
       (!filters.pool || item.pool === filters.pool) &&
       (!filters.category || item.category === filters.category) &&
       terms.every(term => searchable.includes(term))

@@ -13,7 +13,7 @@
     <div class="shell top-inner">
       <a class="wordmark" href="#opportunities">变现机会雷达</a>
       <nav aria-label="页面导航">
-        <a href="#opportunities">机会</a><a href="#archive">日志</a><a href="#sources">来源</a>
+        <a href="#opportunities">机会</a><a href="#personal">我的进度</a><a href="#archive">日志</a><a href="#sources">来源</a>
       </nav>
     </div>
   </header>
@@ -27,15 +27,27 @@
     </section>
     <section id="opportunities" class="panel" aria-labelledby="opportunity-title">
       <div class="section-title"><h2 id="opportunity-title">机会档案</h2><span id="count" class="count" aria-live="polite"></span></div>
+      <div class="quick-views" aria-label="机会视图">
+        <button type="button" data-view="all" aria-pressed="true" disabled>全部机会</button>
+        <button type="button" data-view="review" aria-pressed="false" disabled>待复核</button>
+        <button type="button" data-view="archive" aria-pressed="false" disabled>已归档</button>
+      </div>
+      <p class="meta view-note" id="view-note">待复核显示条款待确认或已满 7 天未核验的开放机会；关闭或过期的机会自动归档。</p>
       <form id="filters">
         <label class="search">搜索<input id="query" type="search" placeholder="搜索标题、摘要、地区或来源"></label>
-        <label>范围<select id="view"><option value="all">全部</option><option value="open">可参与</option><option value="uncertain">待确认</option><option value="archive">已归档</option></select></label>
+        <label>范围<select id="view"><option value="all">全部</option><option value="open">可参与</option><option value="review">待复核</option><option value="uncertain">待确认</option><option value="archive">已归档</option></select></label>
         <label>机会池<select id="pool"><option value="">全部机会池</option></select></label>
         <label>类别<select id="category"><option value="">全部类别</option></select></label>
         <label>排序<select id="sort"><option value="recent">最近核验</option><option value="deadline">截止日期</option></select></label>
         <button type="reset">重置</button>
       </form>
       <div id="results"></div>
+    </section>
+    <section id="personal" class="panel" aria-labelledby="personal-title">
+      <div class="section-title"><h2 id="personal-title">我的进度</h2><span class="badge">仅当前浏览器</span></div>
+      <p class="meta view-note">在任意机会卡中选择进度即可记一笔。个人进度只存在当前浏览器，不会上传、跨设备同步或改变公共状态。</p>
+      <p id="personal-status" class="meta" role="status"></p>
+      <div id="personal-results"><p class="empty">正在读取机会档案…</p></div>
     </section>
     <section id="archive" class="panel" aria-labelledby="archive-title">
       <div class="section-title"><h2 id="archive-title">每日搜索日志</h2><label>月份 <select id="month"><option value="">全部月份</option></select></label></div>

@@ -1,4 +1,4 @@
-import { categories, effectiveStatus, filterOpportunities, payTypes, pools, statistics, statuses, todayInShanghai } from './model.js'
+import { categories, effectiveStatus, filterOpportunities, payTypes, pools, personalStatuses, readPersonalProgress, reviewReasons, savePersonalProgress, statistics, statuses, todayInShanghai } from './model.js'
 
 const get = id => document.getElementById(id)
 const dateTime = new Intl.DateTimeFormat('zh-CN', { timeZone: 'Asia/Shanghai', dateStyle: 'medium', timeStyle: 'short' })
@@ -29,17 +29,41 @@ function original(url, label = '查看原始公告') {
   return link
 }
 
-function card(item, today) {
+function progressControl(item, progress, onProgress) {
+  const label = el('label', '我的进度')
+  const select = el('select')
+  select.dataset.opportunityId = item.id
+  select.setAttribute('aria-label', `${item.title} 的我的进度`)
+  select.add(new Option('未标记', ''))
+  for (const [key, value] of Object.entries(personalStatuses)) select.add(new Option(value, key))
+  select.value = progress[item.id] ?? ''
+  select.addEventListener('change', () => onProgress(item.id, select))
+  label.append(select)
+  return label
+}
+
+function card(item, today, progress, onProgress, reviewView) {
   const article = el('article', undefined, 'entry')
   article.id = `opportunity-${item.id}`
   const heading = el('div', undefined, 'entry-header')
   heading.append(el('h3', item.title), el('span', statuses[effectiveStatus(item, today)], 'badge'))
+  const reasons = reviewReasons(item, today)
+  if (reasons.length) heading.append(el('span', '待复核', 'badge review'))
   const pay = item.pay ? `${payTypes[item.pay.type]} · ${item.pay.terms}` : '报酬待确认'
   const deadline = item.deadline ? `截止 ${item.deadline}` : '截止日未公布'
   article.append(heading, el('p', [pools[item.pool], categories[item.category], item.region].join(' / '), 'meta'),
     el('p', item.summary), el('p', `${pay} ｜ ${deadline}`),
     el('p', `首次发现 ${dateTime.format(new Date(item.first_seen))} · 最近核验 ${dateTime.format(new Date(item.checked_at))}`, 'meta'),
-    original(item.url))
+  )
+  const actions = el('div', undefined, 'entry-actions')
+  actions.append(original(item.url, reviewView ? '打开原公告复核' : '查看原始公告'), progressControl(item, progress, onProgress))
+  article.append(actions)
+  if (reviewView && reasons.length) {
+    const checklist = el('div', undefined, 'review-checklist')
+    checklist.append(el('p', `复核原因：${reasons.join('、')}`, 'meta'),
+      el('p', '打开原公告，核对是否仍开放、截止日期、参与资格和实际报酬。公开状态以最新入库的核验记录为准。', 'meta'))
+    article.append(checklist)
+  }
   const details = el('details')
   const history = el('ul')
   for (const event of item.history) {
@@ -50,6 +74,19 @@ function card(item, today) {
   details.append(el('summary', `核验记录（${item.history.length}）`), history)
   article.append(details)
   return article
+}
+
+function renderPersonal(items, today, progress, onProgress) {
+  const rows = items.filter(item => progress[item.id]).map(item => {
+    const row = el('article', undefined, 'entry')
+    const heading = el('div', undefined, 'entry-header')
+    heading.append(el('h3', item.title), el('span', `公开状态：${statuses[effectiveStatus(item, today)]}`, 'badge'))
+    const actions = el('div', undefined, 'entry-actions')
+    actions.append(progressControl(item, progress, onProgress), original(item.url))
+    row.append(heading, actions)
+    return row
+  })
+  get('personal-results').replaceChildren(...(rows.length ? rows : [empty('还没有标记。可在上面的机会卡中选择进度。')]))
 }
 
 function renderArchive(archives) {
@@ -122,22 +159,59 @@ async function init() {
     for (const month of new Set(data.archives.map(batch => batch.date.slice(0, 7)))) {
       get('month').add(new Option(month, month))
     }
-    const render = () => {
+    let storage
+    try { storage = window.localStorage } catch { /* 浏览器阻止本地存储 */ }
+    const progress = readPersonalProgress(storage)
+    let render
+    const onProgress = (id, select) => {
+      const feedback = get('personal-status')
+      const value = select.value
+      if (!savePersonalProgress(storage, progress, id, value)) {
+        select.value = progress[id] ?? ''
+        feedback.textContent = '未保存：当前浏览器无法写入本地存储。'
+        return
+      }
+      // Keep the current control and keyboard focus in place while syncing its duplicate.
+      for (const control of document.querySelectorAll('.entry-actions select')) {
+        if (control !== select && control.dataset.opportunityId === id) control.value = value
+      }
+      const fromPersonal = get('personal-results').contains(select)
+      if (!fromPersonal || !value) {
+        renderPersonal(data.opportunities, today, progress, onProgress)
+        if (fromPersonal) {
+          get('personal-title').setAttribute('tabindex', '-1')
+          get('personal-title').focus()
+        }
+      }
+      feedback.textContent = value ? `已在此浏览器保存：${personalStatuses[value]}` : '已清除这条个人进度。'
+    }
+    const quickViews = [...document.querySelectorAll('.quick-views [data-view]')]
+    for (const button of quickViews) {
+      button.disabled = false
+      button.addEventListener('click', () => {
+        get('view').value = button.dataset.view
+        render()
+      })
+    }
+    render = () => {
       const filters = Object.fromEntries(['query', 'view', 'pool', 'category', 'sort'].map(id => [id, get(id).value]))
       const matches = filterOpportunities(data.opportunities, filters, today)
+      for (const button of quickViews) button.setAttribute('aria-pressed', String(button.dataset.view === filters.view))
       get('count').textContent = `${matches.length} 条`
       const message = data.opportunities.length ? '没有符合筛选条件的机会。' : '暂无公开机会档案。'
-      get('results').replaceChildren(...(matches.length ? matches.map(item => card(item, today)) : [empty(message)]))
+      get('results').replaceChildren(...(matches.length ? matches.map(item => card(item, today, progress, onProgress, filters.view === 'review')) : [empty(message)]))
     }
     get('filters').addEventListener('input', render)
     get('filters').addEventListener('submit', event => event.preventDefault())
     get('filters').addEventListener('reset', () => setTimeout(render))
     get('month').addEventListener('change', () => renderArchive(data.archives))
     render()
+    renderPersonal(data.opportunities, today, progress, onProgress)
     renderArchive(data.archives)
     renderSources(data.sources)
   } catch (error) {
     get('freshness').textContent = '公开数据读取失败，请刷新重试。'
+    get('personal-results').replaceChildren(empty('公开机会暂时无法读取。浏览器里的个人进度没有被删除。'))
     console.error(error)
   }
 }

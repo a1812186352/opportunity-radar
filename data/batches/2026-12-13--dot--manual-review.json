@@ -1,0 +1,118 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-13",
+  "producer": "dot",
+  "run_id": "manual-review",
+  "outcome": "partial",
+  "channels": [
+    "www.lehezhuan.com",
+    "www.upwork.com",
+    "itch.io",
+    "slapjam.ai"
+  ],
+  "note": "补核验当天招募线索；原日搜记录保留。未确认名额、招募方或中国大陆领取条件的条目标为待复核。",
+  "items": [
+    {
+      "url": "https://www.lehezhuan.com/college-students-campus-snack-diary-200.html",
+      "same_as": null,
+      "title": "高校学生校内零食日志",
+      "summary": "校园内完成两次零食购买，做四天日志，并接受后续回访。",
+      "pool": "cash",
+      "category": "research",
+      "region": "中国大陆·线上",
+      "pay": {
+        "type": "fixed",
+        "terms": "人民币200元"
+      },
+      "deadline": null,
+      "status": "uncertain",
+      "checked_at": "2026-12-13T11:36:39Z",
+      "evidence": "公开招募索引列出两次购买、四天日志、回访与报酬；招募方资质、在招名额及采购是否报销未核实。"
+    },
+    {
+      "url": "https://www.lehezhuan.com/chengren-tongshi-xuexi-xiaozuhui-250.html",
+      "same_as": null,
+      "title": "成人通识学习线上小组访谈",
+      "summary": "约两小时线上小组访谈，招募要求提供通识课程付费凭证。",
+      "pool": "cash",
+      "category": "research",
+      "region": "中国大陆·线上",
+      "pay": {
+        "type": "fixed",
+        "terms": "人民币250元"
+      },
+      "deadline": null,
+      "status": "uncertain",
+      "checked_at": "2026-12-13T11:36:39Z",
+      "evidence": "公开招募索引写明时长、课程付费凭证和报酬；实际付款方与当前名额待核实。"
+    },
+    {
+      "url": "https://www.upwork.com/freelance-jobs/apply/Native-Mandarin-Chinese-Mainland-China-speakers-transcribers-unscripted-conversation-recording_~022130177177748899008/",
+      "same_as": null,
+      "title": "普通话自然对话录制与转录招募",
+      "summary": "同一招募包含普通话自然对话录音与转录职位；转录任务可另行询价。",
+      "pool": "cash",
+      "category": "data",
+      "region": "中国大陆·远程",
+      "pay": {
+        "type": "fixed",
+        "terms": "每人每录音小时10–15美元；转录报价待复核"
+      },
+      "deadline": null,
+      "status": "uncertain",
+      "checked_at": "2026-12-13T11:36:39Z",
+      "evidence": "Upwork 公开招募快照列出录音、角色与录音费率；名额及授权条款待核实。"
+    },
+    {
+      "url": "https://www.upwork.com/freelance-jobs/apply/Mandarin-Chinese-Mainland-China-speakers-for-short-voice-test-calls-start-today_~022130360991363782290/",
+      "same_as": null,
+      "title": "Cekura 普通话 AI 语音测试",
+      "summary": "按脚本测试普通话 AI 通话并反馈，需要一定英语能力。",
+      "pool": "cash",
+      "category": "testing",
+      "region": "中国大陆·远程",
+      "pay": {
+        "type": "fixed",
+        "terms": "20美元/小时"
+      },
+      "deadline": null,
+      "status": "uncertain",
+      "checked_at": "2026-12-13T11:36:39Z",
+      "evidence": "雇主公开招募快照列出普通话、英语要求与时薪，并要求尽快开始；是否仍接受申请未核实。"
+    },
+    {
+      "url": "https://www.upwork.com/freelance-jobs/apply/Find-the-lowest-priced-testing-labs-China-bonus_~022130524766028523788/",
+      "same_as": null,
+      "title": "中国检测实验室报价调研",
+      "summary": "收集检测实验室报价并比较候选供应方。",
+      "pool": "cash",
+      "category": "research",
+      "region": "中国大陆·远程",
+      "pay": {
+        "type": "fixed",
+        "terms": "基础100美元；节省额20%为有条件提成"
+      },
+      "deadline": null,
+      "status": "uncertain",
+      "checked_at": "2026-12-13T11:36:39Z",
+      "evidence": "Upwork 公开招募快照描述询价、优先来源和奖励；当前名额和付款细则待核实。"
+    },
+    {
+      "url": "https://itch.io/jam/slapjam-ai-4",
+      "same_as": null,
+      "title": "Slapjam #4 竖屏网页小游戏赛",
+      "summary": "在 48 小时赛期内，用 AI 工具做一款竖屏、支持触控的浏览器游戏；北京时间 12 月 31 日 23:00 截稿。",
+      "pool": "prize",
+      "category": "games",
+      "region": "海外·线上",
+      "pay": {
+        "type": "prize",
+        "terms": "现金池500美元；第1名150美元"
+      },
+      "deadline": "2026-12-31",
+      "status": "uncertain",
+      "checked_at": "2026-12-13T11:36:39Z",
+      "evidence": "主办方赛制确认日期、作品要求、评审与奖金；往届有 PayPal 或 Wise 付款记录，本届中国大陆参赛及收款条件待核实。"
+    }
+  ]
+}
