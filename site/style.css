@@ -70,3 +70,6 @@ footer { padding: 6px 0 24px; }
   nav { gap: 4px 10px; flex-wrap: wrap; justify-content: flex-end; }
   .wordmark { flex-shrink: 0; }
 }
+
+.entry[id^="opportunity-"] { scroll-margin-top: 18px; }
+.entry:target { outline: 2px solid #89ae99; outline-offset: 4px; border-radius: 3px; }

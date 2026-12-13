@@ -209,6 +209,19 @@ async function init() {
     renderPersonal(data.opportunities, today, progress, onProgress)
     renderArchive(data.archives)
     renderSources(data.sources)
+    function showLinkedOpportunity() {
+      const hash = window.location.hash
+      if (!/^#opportunity-[a-z0-9-]{1,80}$/.test(hash)) return
+      const id = hash.slice(1)
+      if (!data.opportunities.some(item => `opportunity-${item.id}` === id)) return
+      if (!get(id)) {
+        get('filters').reset()
+        render()
+      }
+      requestAnimationFrame(() => get(id)?.scrollIntoView({ block: 'start' }))
+    }
+    window.addEventListener('hashchange', showLinkedOpportunity)
+    showLinkedOpportunity()
   } catch (error) {
     get('freshness').textContent = '公开数据读取失败，请刷新重试。'
     get('personal-results').replaceChildren(empty('公开机会暂时无法读取。浏览器里的个人进度没有被删除。'))
