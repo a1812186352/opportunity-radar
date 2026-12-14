@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-14",
+  "producer": "chatgpt",
+  "run_id": "daily",
+  "outcome": "partial",
+  "channels": [
+    "a1812186352.github.io",
+    "github.com",
+    "www.upwork.com",
+    "www.lehezhuan.com",
+    "cosmohacks.devpost.com",
+    "forgehacks-december-2026.devpost.com",
+    "jams.shippedby.app",
+    "twilio.devpost.com",
+    "cognizant-agenticweb.devpost.com",
+    "www.cognizant.com"
+  ],
+  "note": "Pages历史接口不可读，已按main固定提交完整读取5个历史批次。新增两项赛事，内地实际收款待确认；现金流未发现充分核实的新单。",
+  "items": [
+    {
+      "url": "https://cognizant-agenticweb.devpost.com/",
+      "same_as": null,
+      "title": "Open Agentic Web Challenge",
+      "summary": "制作符合开放Agentic Web规范的可公开访问网站，允许对既有项目进行实质更新。个人成年人可参加，提交材料须为英语或附英语翻译。",
+      "pool": "prize",
+      "category": "software",
+      "region": "国际·线上，内地收款待核",
+      "pay": {
+        "type": "prize",
+        "terms": "现金总额10000美元，前三名分别5000、3000、2000美元"
+      },
+      "deadline": "2027-01-12",
+      "status": "uncertain",
+      "checked_at": "2026-12-14T01:16:54Z",
+      "evidence": "官方规则明确资格、作品规范、奖金及银行转账或邮寄付款，内地实际到账待核。北京时间1月12日00:00截止。"
+    },
+    {
+      "url": "https://twilio.devpost.com/",
+      "same_as": null,
+      "title": "Twilio Voice AI Hackathon",
+      "summary": "使用Twilio语音服务制作实时语音Agent或语音NPC，须展示真实通话。成年个人可参加，免费报名。",
+      "pool": "prize",
+      "category": "software",
+      "region": "国际·线上，内地服务及收款待核",
+      "pay": {
+        "type": "prize",
+        "terms": "现金总额30000美元，两赛道首奖各7500美元"
+      },
+      "deadline": "2027-01-26",
+      "status": "uncertain",
+      "checked_at": "2026-12-14T01:16:54Z",
+      "evidence": "官方规则列明赛道、奖金、银行转账或邮寄付款及身份核验要求；内地服务可用性和实际收款待核。北京时间1月26日09:00截止。"
+    }
+  ]
+}
