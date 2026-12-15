@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-15",
+  "producer": "dot",
+  "run_id": "daily-recovery",
+  "outcome": "partial",
+  "channels": [
+    "upwork.com",
+    "lehezhuan.com"
+  ],
+  "note": "12 月 15 日原晨报未完成仓库读取和入库。独立核验原晨报中两条可定位线索并对照历史；未重新执行全量检索。",
+  "items": [
+    {
+      "url": "https://www.upwork.com/freelance-jobs/apply/Native-Mandarin-Chinese-Mainland-China-speakers-transcribers-unscripted-conversation-recording_~022130177177748899008/",
+      "same_as": null,
+      "title": "普通话自然对话录制与转录招募",
+      "summary": "大陆普通话自然双人对话录音及转录标注为同一招募；转录每音频小时约需 4 小时工作。",
+      "pool": "cash",
+      "category": "data",
+      "region": "中国大陆·远程",
+      "pay": {
+        "type": "fixed",
+        "terms": "录音每位每录音小时 10–15 美元；转录每音频小时 35–50 美元"
+      },
+      "deadline": null,
+      "status": "uncertain",
+      "checked_at": "2026-12-15T04:59:53Z",
+      "evidence": "Upwork 原始公开招募的索引快照支持费率、地区和转录预估工时。剩余名额、语料授权、验收及提现未核实。"
+    },
+    {
+      "url": "https://www.lehezhuan.com/app-zoucha-zaixian-dati-150-yuan.html",
+      "same_as": null,
+      "title": "保险与投资工具 App 线上走查",
+      "summary": "分组招募保险销售、商业保险投保人、投顾与自主股票投资者，通过电脑完成约 40 分钟操作任务，并要求提供相应经历凭证。",
+      "pool": "cash",
+      "category": "testing",
+      "region": "中国大陆·远程",
+      "pay": {
+        "type": "fixed",
+        "terms": "招募页列示完成走查礼金人民币 150 元"
+      },
+      "deadline": null,
+      "status": "uncertain",
+      "checked_at": "2026-12-15T04:59:53Z",
+      "evidence": "发布平台独立招募页支持礼金、时长和分组要求。最终委托方、剩余名额、付款保障及证明材料处理方式待核实。"
+    }
+  ]
+}
