@@ -111,6 +111,21 @@ test('verifies served files, retries stale CDN bytes and distinguishes a missing
   assert.equal(checkDailyBatch({ archives: [{ file: firstName, outcome: 'partial' }] }, batch.date).outcome, 'partial')
 })
 
+test('distinguishes primary, bounded Dot recovery and unrelated manual batches', () => {
+  const archive = (file, outcome, observations) => ({ file, outcome, observations })
+  const day = '2026-12-15'
+  const primary = outcome => archive(`${day}--chatgpt--daily.json`, outcome, outcome === 'complete' ? 0 : 1)
+  const fallback = archive(`${day}--dot--daily-recovery.json`, 'partial', 1)
+  const audit = (...archives) => checkDailyBatch({ archives }, day)
+  assert.throws(() => audit(archive(`${day}--dot--manual-review.json`, 'partial', 1)), /Missing daily/)
+  assert.throws(() => audit({ ...fallback, outcome: 'failed' }), /Missing daily/)
+  assert.equal(audit(fallback).primaryOutcome, 'missing')
+  assert.equal(audit(primary('failed'), fallback).primaryOutcome, 'failed')
+  assert.equal(audit({ ...primary('partial'), observations: 0 }, fallback).recovered, true)
+  assert.equal(audit(primary('partial'), fallback).recovered, false)
+  assert.equal(audit(primary('complete'), fallback).recovered, false)
+})
+
 test('searches Chinese substrings and combines filters, expiry, sorting and statistics', () => {
   const today = todayInShanghai(new Date('2026-12-10T17:00:00Z'))
   assert.equal(today, '2026-12-11')

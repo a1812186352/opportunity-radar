@@ -44,10 +44,20 @@ export async function verifyPages(base, expected, { fetcher = fetch, attempts = 
 
 export function checkDailyBatch(data, today) {
   const name = `${today}--chatgpt--daily.json`
-  const batch = data.archives.find(entry => entry.file === name)
-  if (!batch) throw new Error(`Missing daily GitHub batch: ${name}`)
-  if (batch.outcome === 'failed') throw new Error(`Search reported failed: ${name}`)
-  return { name, outcome: batch.outcome, observations: batch.observations }
+  const recoveryName = `${today}--dot--daily-recovery.json`
+  const primary = data.archives.find(entry => entry.file === name)
+  const recovery = data.archives.find(entry => entry.file === recoveryName)
+  // An empty partial primary is only a status marker; a verified recovery can supplement it.
+  if (primary?.outcome === 'complete' ||
+      (primary?.outcome === 'partial' && (primary.observations > 0 || recovery?.outcome !== 'partial'))) {
+    return { name, outcome: primary.outcome, observations: primary.observations, recovered: false }
+  }
+  if (recovery?.outcome === 'partial') {
+    return { name: recoveryName, outcome: recovery.outcome, observations: recovery.observations,
+      recovered: true, primaryOutcome: primary?.outcome ?? 'missing' }
+  }
+  if (primary?.outcome === 'failed') throw new Error(`Search reported failed: ${name}`)
+  throw new Error(`Missing daily GitHub batch: ${name}`)
 }
 
 async function expectedSnapshot() {
@@ -65,6 +75,7 @@ async function main() {
   if (process.argv.includes('--daily')) {
     const daily = checkDailyBatch(expected, todayInShanghai())
     console.log(`Daily batch ${daily.name}: ${daily.outcome} (${daily.observations} observations)`)
+    if (daily.recovered) console.log(`::warning::Primary daily batch outcome: ${daily.primaryOutcome}; separate Dot recovery was published.`)
     if (daily.outcome === 'partial') console.log('::warning::Daily search reported partial results; see the batch note.')
   }
 }
