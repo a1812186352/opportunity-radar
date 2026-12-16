@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-16",
+  "producer": "chatgpt",
+  "run_id": "daily",
+  "outcome": "partial",
+  "channels": [
+    "a1812186352.github.io",
+    "github.com",
+    "www.lehezhuan.com",
+    "www.upwork.com"
+  ],
+  "note": "Pages历史接口不可读，GitHub同修订7个历史批次完整查重。重点检索用户研究及中文AI需求；征集和资产方向覆盖不足。聚合招募原始委托方及剩余名额待核。",
+  "items": [
+    {
+      "url": "https://www.lehezhuan.com/wuhan-paid-studies.html",
+      "source_item_id": "3356",
+      "same_as": null,
+      "title": "任务型AI Agent使用访谈",
+      "summary": "公开招募任务型智能体用户，付费与免费用户均可报名，审核入选后工作日白天线上访谈一小时。12月8日更新。",
+      "pool": "cash",
+      "category": "research",
+      "region": "中国大陆 · 线上",
+      "pay": {
+        "type": "fixed",
+        "terms": "人民币250元，入选并完成访谈"
+      },
+      "deadline": null,
+      "status": "uncertain",
+      "checked_at": "2026-12-16T01:18:41Z",
+      "evidence": "武汉公开招募列表项目3356列明礼金、时长及筛选流程；实际委托方、剩余名额及付款时间未核实。"
+    }
+  ]
+}
