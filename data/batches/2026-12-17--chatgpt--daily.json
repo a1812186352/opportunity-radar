@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-17",
+  "producer": "chatgpt",
+  "run_id": "daily",
+  "outcome": "partial",
+  "channels": [
+    "a1812186352.github.io",
+    "github.com",
+    "www.upwork.com",
+    "www.lehezhuan.com",
+    "www.1zhengji.com",
+    "zjmtcn.com"
+  ],
+  "note": "历史接口不可访问，固定修订下完整读取8个批次。现金流订单检索成功，奖金与资产方向核验不足。",
+  "items": [
+    {
+      "url": "https://www.upwork.com/freelance-jobs/apply/China-Test-Our-Chinese-Website-Local-Customer-Paid-Project_~022132895627845499177/",
+      "same_as": null,
+      "title": "久久音中国大陆网站与AI歌曲本地化测试",
+      "summary": "使用手机及电脑体验网站、结账流程、AI歌曲、广告和通知，整理中国送礼节日并提交英文详细反馈。预计4至5小时，两工作日内交付。要求实际位于中国大陆。",
+      "pool": "cash",
+      "category": "testing",
+      "region": "中国大陆 · 线上",
+      "pay": {
+        "type": "fixed",
+        "terms": "200美元固定项目报价，合同与验收后结算"
+      },
+      "deadline": null,
+      "status": "uncertain",
+      "checked_at": "2026-12-17T01:50:24Z",
+      "evidence": "12月15日订单列明预算、测试范围、地域和交付要求；客户累计支出10.1万美元，申请20至50份。剩余名额、托管及实际提现待确认。"
+    }
+  ]
+}
