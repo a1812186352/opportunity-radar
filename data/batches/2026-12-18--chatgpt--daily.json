@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-18",
+  "producer": "chatgpt",
+  "run_id": "daily",
+  "outcome": "partial",
+  "channels": [
+    "a1812186352.github.io",
+    "github.com",
+    "www.upwork.com",
+    "grants.watch"
+  ],
+  "note": "已完整读取9个历史批次。核验中文外包订单；国内征集及资助原公告覆盖不足。",
+  "items": [
+    {
+      "url": "https://www.upwork.com/freelance-jobs/apply/Native-Chinese-Speaker-Needed-Source-Service-China_~022133167840003021883/",
+      "same_as": null,
+      "title": "中国检测服务供应商寻访与协调",
+      "summary": "12月16日发布的一次性委托，查找检测服务商，确认能力、报价和周期，提交2至3家英文对比并协调至检测完成。",
+      "pool": "cash",
+      "category": "research",
+      "region": "中国大陆优先 · 线上",
+      "pay": {
+        "type": "fixed",
+        "terms": "50美元固定报价"
+      },
+      "deadline": null,
+      "status": "uncertain",
+      "checked_at": "2026-12-18T01:56:15Z",
+      "evidence": "原订单列明报价、普通话及英文要求，申请超过50份，客户有57次雇佣记录；剩余名额、具体检测范围和付款保障待确认。"
+    },
+    {
+      "url": "https://www.upwork.com/freelance-jobs/apply/Native-Simplified-Chinese-reviewer-for-question-set-luxury-brands_~022129934949507363415/",
+      "same_as": null,
+      "title": "简体中文AI消费者问题集语言审核",
+      "summary": "审核约1350行翻译表格，重点检查187条中国消费者向AI工具提出的奢侈品相关问题，直接修订表格措辞。",
+      "pool": "cash",
+      "category": "writing",
+      "region": "全球线上 · 中国大陆简体中文",
+      "pay": {
+        "type": "fixed",
+        "terms": "18至30美元每小时，按小时计费"
+      },
+      "deadline": null,
+      "status": "uncertain",
+      "checked_at": "2026-12-18T01:56:15Z",
+      "evidence": "原订单列明工作内容和时薪，申请超过50份；剩余名额、实际工时、付款保障及AI辅助规则待确认。"
+    }
+  ]
+}
