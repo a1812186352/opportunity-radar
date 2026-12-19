@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-19",
+  "producer": "dot",
+  "run_id": "daily-recovery",
+  "outcome": "partial",
+  "channels": [
+    "hd3.jstv.com",
+    "www.jiangsu.gov.cn",
+    "www.upwork.com"
+  ],
+  "note": "原任务已生成简报并完成查重，但未执行提交。本轮对同一修订完整核对10份历史批次，补录有主办方原公告的机会；两条委托直达页未核实，不入库。",
+  "items": [
+    {
+      "url": "https://hd3.jstv.com/zijinaigc/index.html",
+      "same_as": null,
+      "title": "2026—2027 紫金奖·AIGC 创意大赛（参赛类）",
+      "summary": "提交2026年1月1日后完成的AI视频作品；短视频不足5分钟，中长视频5分钟起。设大众组、高校组和专业组，初赛线上提交，入围后按指定平台和命题创作；报名通道3月31日24时关闭（北京时间）。",
+      "pool": "prize",
+      "category": "creative",
+      "region": "面向全球 · 初赛线上",
+      "pay": {
+        "type": "prize",
+        "terms": "人民币：金奖5万元、银奖3万元、铜奖1万元；黑客松入围奖5万元、组委会特别大奖100万元（全场1个），按赛事评审结果发放。"
+      },
+      "deadline": "2027-03-31",
+      "status": "open",
+      "checked_at": "2026-12-19T02:54:45Z",
+      "evidence": "江苏广电总台大赛官网列明在校师生可报高校组、作品时间与时长、初复赛及黑客松遴选安排、截止和奖金。报名费、版权细项见提交时完整规则，本轮未确认。"
+    }
+  ]
+}
