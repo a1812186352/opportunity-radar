@@ -192,3 +192,38 @@ test('editorial archive preserves public status and excludes the record from act
   assert.deepEqual(filterOpportunities([item], { ...filters, view: 'archive' }, today), [item])
   assert.deepEqual(statistics({ opportunities: [item], archives: [], sources: [] }, today).slice(0, 2).map(([, n]) => n), [0, 0])
 })
+
+import { ingest, prepare } from './ingest.mjs'
+import * as fsInbox from 'node:fs/promises'
+import { tmpdir as inboxTmp } from 'node:os'
+import { join as inboxPath } from 'node:path'
+import { test as inboxTest } from 'node:test'
+import checkInbox from 'node:assert/strict'
+
+inboxTest('checkpoint, replay, changed terms, ambiguous titles and invalid input isolation', async t => {
+  const root = await fsInbox.mkdtemp(inboxPath(inboxTmp(),'daily-'))
+  t.after(() => fsInbox.rm(root,{recursive:true,force:true}))
+  const folder = inboxPath(root,'data/batches'), inbox = inboxPath(root,'data/inbox')
+  await fsInbox.mkdir(folder,{recursive:true})
+  await fsInbox.mkdir(inbox)
+  await fsInbox.cp('site',inboxPath(root,'site'),{recursive:true})
+  const sample = JSON.parse(await fsInbox.readFile('data/batches/2026-12-19--dot--daily-recovery.json','utf8'))
+  const item = sample.items[0]
+  const first = {outcome:'partial',channels:sample.channels,note:'首条核验',items:[item]}
+  const save = (name,value) => fsInbox.writeFile(inboxPath(inbox,name),JSON.stringify(value))
+  await save('2026-12-18--daily.json',{})
+  await save('2026-12-19--first.json',first)
+  await save('2026-12-19--daily.json',{...first,outcome:'complete',items:[item,item]})
+  checkInbox.deepEqual(await ingest(root),['2026-12-19--chatgpt--first.json','2026-12-19--chatgpt--daily.json'])
+  checkInbox.deepEqual(await ingest(root),[])
+  const daily = JSON.parse(await fsInbox.readFile(inboxPath(folder,'2026-12-19--chatgpt--daily.json')))
+  checkInbox.equal(daily.items.length,0)
+  const history = {opportunities:[{...item,id:'prior',history:[item]}]}
+  const run = changes => prepare({...first,items:[{...item,checked_at:'2026-12-20T03:00:00Z',...changes}]},'2026-12-20--daily.json',history)
+  checkInbox.equal(run({url:'https://www.example.org/new'}).review,1)
+  checkInbox.equal(run({deadline:'2027-05-01'}).batch.items.length,1)
+  checkInbox.equal(run({url:item.url+'?utm_source=abc'}).skipped,1)
+  checkInbox.throws(()=>run({summary:'mail@example.org'}))
+  checkInbox.throws(()=>run({checked_at:item.checked_at}))
+  checkInbox.throws(()=>checkDailyBatch({archives:[{file:'2026-12-19--chatgpt--first.json'}]},'2026-12-19'),/Checkpoint/)
+})

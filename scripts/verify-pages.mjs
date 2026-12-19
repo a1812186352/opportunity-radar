@@ -56,6 +56,8 @@ export function checkDailyBatch(data, today) {
     return { name: recoveryName, outcome: recovery.outcome, observations: recovery.observations,
       recovered: true, primaryOutcome: primary?.outcome ?? 'missing' }
   }
+  if (data.archives.some(entry => entry.file === today + '--chatgpt--first.json'))
+    throw new Error('Checkpoint received but daily handoff incomplete: ' + name)
   if (primary?.outcome === 'failed') throw new Error(`Search reported failed: ${name}`)
   throw new Error(`Missing daily GitHub batch: ${name}`)
 }

@@ -1,5 +1,9 @@
 # 雷达数据协议 v1
 
+## 自动收件
+
+ChatGPT 仅提交 [收件文件](AGENTS.md)，使用正式协议的 outcome、channels、note、items。下列历史读取要求由程序执行。first 与 daily 分别记载首条和日报增量，统计当日新增需汇总两批。
+
 ## 公共写入单位
 
 每个生产者每轮新建一份 UTF-8 JSON。路径为 `data/batches/YYYY-MM-DD--producer--run_id.json`，日期使用 Asia/Shanghai。生产者为 `chatgpt`、`dot`、`codex`。运行标识使用 1–40 位小写字母、数字或连字符且首字符为字母数字。同一轮重试沿用原路径。当同一天人工补核验时，另取新运行标识。发现或状态变化需要追加一条完整机会快照。

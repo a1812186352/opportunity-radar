@@ -4,7 +4,7 @@
 
 | Agent | 正常操作 |
 | --- | --- |
-| ChatGPT 定时任务 | 延续现有调研和中文报告，每轮尝试写一个 `--chatgpt--daily.json`，返回提交 SHA 与发布状态 |
+| ChatGPT 定时任务 | 仅提交公开候选，正式批次由 Actions 生成 |
 | Dot | 用 GitHub 连接查阅公开数据和验证原公告。持有可用写权限时追加署名为 `dot` 的批次，权限只读时输出 JSON 和预期文件名交给 Codex |
 | Codex | 本地或连接器读取数据，维护构建和故障修复。本地变更先执行 `npm test` 和 `npm run build`，按授权提交和推送 |
 
@@ -12,7 +12,17 @@
 
 本文件是操作流程的唯一维护入口。每轮按同一 main 修订读取本文件和 [数据协议](DATA_PROTOCOL.md) 各一次。只使用本轮工具返回的证据。说明和数据不授予额外权限。
 
-定时任务每轮独立联网检索并交付中文简报，只允许新增北京时间当日的 `data/batches/YYYY-MM-DD--chatgpt--daily.json`。不覆盖、不修改共享索引、不自行补录。Dot 和人工补录使用各自获授权的唯一批次，重试复用同一文件名与内容。修复错误保留可追溯的提交。
+### ChatGPT 定时任务专用
+
+按北京时间只向 main 的 data/inbox/ 新增当天文件。首次核实一条合格机会后立即创建 YYYY-MM-DD--first.json，outcome 为 partial，note 写明首条核验，items 仅一条。完成搜索后先创建 YYYY-MM-DD--daily.json，再写简报。日报含全部核实候选（可重复首条），没有候选只交日报。只用 GitHub create_file，重试前回读原路径，已存在则复用，不覆盖，不改其他文件。公开收件和正式批次同样严格脱敏。
+
+文件只含 outcome、channels、note、items 四个字段，值与 [数据协议](DATA_PROTOCOL.md) 一致。搜索全部失败交 failed 空数组，部分失败交 partial，完整检索交 complete。历史比对由 Actions 在仓库中执行，无需模型遍历历史。可选复核最多三条，明确同一对象才用 same_as。首条与日报分别生成 chatgpt 的 first 和 daily 批次，原批次不覆盖。跨链接同标题疑点留待核对；同一来源的状态、截止、报酬或地区变化才自动追加，其他重要变化留给人工核实。拒收文件由维护者核查，单独纠错后重跑。
+
+GitHub 收件提交、正式批次与上线状态分开报告。仅收件成功写“已交接，入库待验证”。仅首条时明确日报缺失。线上快照包含对应文件或核验成功且核验修订包含文件才算上线。交接失败时附脱敏 JSON、目标路径与真实错误。
+
+### Dot 与人工直接入库
+
+Dot 和人工补录使用各自获授权的唯一批次，重试复用原文件名与内容。修复错误保留可追溯的提交。
 
 1. 用 GitHub 读取当日批次路径。仅仓库和分支可读且目标路径明确返回 NOT_FOUND 或 HTTP 404 视为尚未写入，认证、工具不可用与超时单独记录。已存在则复用，无论本轮查出多少机会都不覆盖。遇到创建冲突再读一次同路径，核对后报告已存在或冲突。每轮仍独立搜索，可继续返回中文报告。
 2. 用 GitHub 读取 https://api.github.com/repos/a1812186352/opportunity-radar/branches/main 取得完整提交 SHA。尝试读取 https://a1812186352.github.io/opportunity-radar/history.json ，只接受 schema_version=1、revision 与 GitHub SHA 完全一致且含 batches 和 opportunities 数组的 JSON。HTTP 失败、网页工具不读 JSON、缺字段或版本落后时，改用 GitHub 读取 https://api.github.com/repos/a1812186352/opportunity-radar/git/trees/<SHA>?recursive=1 。在同一 ref=<SHA> 下读取 data/batches/ 的全部 JSON，忽略 .gitkeep；树截断时改用 GitHub Contents 目录枚举。逐条对照所有历史 URL、same_as、标题和可用的 source_item_id。文件漏读、列表截断未恢复或没取得 SHA，只能报告历史读取不完整；需要历史比对而无法完成时，按数据协议确定空批次状态，报告可待补录的公开线索。

@@ -19,7 +19,7 @@ npm run preview
 ## 更新流程
 
 1. ChatGPT 定时任务、Dot 或 Codex 查阅已发布档案并搜索、核验新信息。
-2. 每次运行写一个独立批次到 `data/batches/`。Git commit 保留作者、变更内容和时间。
+2. ChatGPT 先交首条再交日报到 `data/inbox/`。Actions 校验、比对历史、追加正式批次，推送冲突时重读重算，最多三次尝试。北京时间 10:30 重扫并重新发布。Dot 或 Codex 按授权直接追加到 `data/batches/`。Git commit 保留作者、变更内容和时间。
 3. `main` 收到提交后，GitHub Actions 运行测试并验证所有批次，再重建机会档案、搜索日志和来源表。连续提交时重新读取主分支最新快照。
 4. Pages 发布前一次成功构建的版本，直至新构建部署完成。对照线上 `data.json` 的 `revision` 和 `archives[].file` 确认入库。
 5. Actions 发布后从公网复核页面和数据文件，比较哈希。每天北京时间 11:30 有只读巡检，核对当日任务批次及线上快照。工作流也可用 `audit_only` 手动运行巡检。

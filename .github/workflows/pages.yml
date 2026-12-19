@@ -9,17 +9,46 @@ on:
         type: boolean
         default: false
   schedule:
+    - cron: '30 2 * * *'
     - cron: '30 3 * * *'
 permissions:
   contents: read
 env:
   RADAR_PAGES_URL: https://a1812186352.github.io/opportunity-radar/
 concurrency:
-  group: ${{ (github.event_name == 'schedule' || inputs.audit_only) && 'radar-health' || 'pages' }}
+  group: ${{ (github.event.schedule == '30 3 * * *' || inputs.audit_only) && 'radar-health' || 'pages' }}
   cancel-in-progress: false
 jobs:
+  ingest:
+    if: github.ref == 'refs/heads/main' && github.event.schedule != '30 3 * * *' && !inputs.audit_only
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      rejected: ${{ steps.process.outputs.rejected }}
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+      - id: process
+        run: bash scripts/process-inbox.sh
+  receipts:
+    needs: ingest
+    if: needs.ingest.outputs.rejected
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          REJECTED: ${{ needs.ingest.outputs.rejected }}
+        run: |
+          echo "::error::Review rejected receipts $REJECTED"
+          exit 1
   build:
-    if: github.event_name != 'schedule' && !inputs.audit_only
+    needs: ingest
+    if: github.event.schedule != '30 3 * * *' && !inputs.audit_only
     runs-on: ubuntu-latest
     outputs:
       revision: ${{ steps.snapshot.outputs.revision }}
@@ -69,7 +98,7 @@ jobs:
       - run: node scripts/verify-pages.mjs
   health:
     name: Check daily search and Pages
-    if: github.event_name == 'schedule' || inputs.audit_only
+    if: github.event.schedule == '30 3 * * *' || inputs.audit_only
     runs-on: ubuntu-latest
     timeout-minutes: 6
     steps:
