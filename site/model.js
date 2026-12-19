@@ -4,6 +4,12 @@ export const categories = {
   games: '游戏', data: '数据与 AI', creative: '创意与设计', local: '本地任务', other: '其他',
 }
 export const statuses = { open: '可参与', uncertain: '待确认', closed: '已关闭', expired: '已过截止日' }
+export const editorialArchiveReasons = Object.freeze({
+  eligibility: '资格范围与雷达关注对象不符',
+  advance_purchase: '需先自行消费',
+  synchronous_coordination: '需多方询价或持续沟通',
+})
+
 export const payTypes = { fixed: '约定报酬', editorial: '录用稿费', prize: '竞争性奖金', grant: '资助', sales: '潜在销售收入' }
 
 export function todayInShanghai(now = new Date()) {
@@ -56,9 +62,14 @@ export function savePersonalProgress(storage, progress, id, value) {
   return true
 }
 
+export function isArchived(item, today) {
+  return Object.hasOwn(editorialArchiveReasons, item.editorial_archive) ||
+    ['closed', 'expired'].includes(effectiveStatus(item, today))
+}
+
 export function reviewReasons(item, today) {
   const status = effectiveStatus(item, today)
-  if (status === 'closed' || status === 'expired') return []
+  if (isArchived(item, today)) return []
   const reasons = []
   if (status === 'uncertain') reasons.push('资格或报酬待确认')
   const checked = new Date(item.checked_at)
@@ -73,10 +84,10 @@ export function filterOpportunities(items, filters, today) {
   const terms = filters.query.normalize('NFKC').toLocaleLowerCase().trim().split(/\s+/).filter(Boolean)
   const matches = items.filter(item => {
     const status = effectiveStatus(item, today)
-    const view = ['closed', 'expired'].includes(status) ? 'archive' : status
+    const view = isArchived(item, today) ? 'archive' : status
     const searchable = [item.title, item.summary, item.region, item.url,
       categories[item.category], pools[item.pool], item.pay?.terms].join(' ').normalize('NFKC').toLocaleLowerCase()
-    return (filters.view === 'all' || view === filters.view || (filters.view === 'review' && reviewReasons(item, today).length > 0)) &&
+    return ((filters.view === 'all' && view !== 'archive') || view === filters.view || (filters.view === 'review' && reviewReasons(item, today).length > 0)) &&
       (!filters.pool || item.pool === filters.pool) &&
       (!filters.category || item.category === filters.category) &&
       terms.every(term => searchable.includes(term))
@@ -91,8 +102,8 @@ export function filterOpportunities(items, filters, today) {
 
 export function statistics(data, today) {
   return [
-    ['档案总数', data.opportunities.length],
-    ['当前可参与', data.opportunities.filter(item => effectiveStatus(item, today) === 'open').length],
+    ['当前机会', data.opportunities.filter(item => !isArchived(item, today)).length],
+    ['当前可参与', data.opportunities.filter(item => !isArchived(item, today) && effectiveStatus(item, today) === 'open').length],
     ['搜索天数', new Set(data.archives.map(batch => batch.date)).size],
     ['来源渠道', data.sources.length],
   ]

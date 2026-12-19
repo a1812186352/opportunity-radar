@@ -28,14 +28,14 @@
     <section id="opportunities" class="panel" aria-labelledby="opportunity-title">
       <div class="section-title"><h2 id="opportunity-title">机会档案</h2><span id="count" class="count" aria-live="polite"></span></div>
       <div class="quick-views" aria-label="机会视图">
-        <button type="button" data-view="all" aria-pressed="true" disabled>全部机会</button>
+        <button type="button" data-view="all" aria-pressed="true" disabled>当前机会</button>
         <button type="button" data-view="review" aria-pressed="false" disabled>待复核</button>
         <button type="button" data-view="archive" aria-pressed="false" disabled>已归档</button>
       </div>
-      <p class="meta view-note" id="view-note">待复核显示条款待确认或已满 7 天未核验的开放机会；关闭或过期的机会自动归档。</p>
+      <p class="meta view-note" id="view-note">关闭、过期或不符合雷达筛选方向的机会只在「已归档」显示，不进入待复核。</p>
       <form id="filters">
         <label class="search">搜索<input id="query" type="search" placeholder="搜索标题、摘要、地区或来源"></label>
-        <label>范围<select id="view"><option value="all">全部</option><option value="open">可参与</option><option value="review">待复核</option><option value="uncertain">待确认</option><option value="archive">已归档</option></select></label>
+        <label>范围<select id="view"><option value="all">当前机会</option><option value="open">可参与</option><option value="review">待复核</option><option value="uncertain">待确认</option><option value="archive">已归档</option></select></label>
         <label>机会池<select id="pool"><option value="">全部机会池</option></select></label>
         <label>类别<select id="category"><option value="">全部类别</option></select></label>
         <label>排序<select id="sort"><option value="recent">最近核验</option><option value="deadline">截止日期</option></select></label>

@@ -134,11 +134,11 @@ test('searches Chinese substrings and combines filters, expiry, sorting and stat
   const filters = { query: '小程序 武汉', view: 'open', pool: 'cash', category: 'testing', sort: 'recent' }
   assert.deepEqual(filterOpportunities([active, expired], filters, today), [active])
   assert.deepEqual(filterOpportunities([active, expired], { ...filters, query: '', view: 'archive' }, today), [expired])
-  assert.deepEqual(filterOpportunities([active, expired], { ...filters, query: '', view: 'all', sort: 'deadline' }, today), [expired, active])
+  assert.deepEqual(filterOpportunities([active, expired], { ...filters, query: '', view: 'all', sort: 'deadline' }, today), [active])
   assert.deepEqual(filterOpportunities([active], { ...filters, category: 'games' }, today), [])
   assert.equal(effectiveStatus(active, '2026-12-20'), 'open')
   assert.equal(effectiveStatus(active, '2026-12-21'), 'expired')
-  assert.deepEqual(statistics({ opportunities: [active, expired], archives: [batch, batch], sources: [] }, today).map(([, n]) => n), [2, 1, 1, 0])
+  assert.deepEqual(statistics({ opportunities: [active, expired], archives: [batch, batch], sources: [] }, today).map(([, n]) => n), [1, 1, 1, 0])
 })
 
 test('review queue includes uncertain or stale public observations and excludes archives', () => {
@@ -173,4 +173,22 @@ test('personal progress is explicit, persisted by ID, clearable and independent 
   assert.equal(savePersonalProgress(storage, progress, publicItem.id, ''), true)
   assert.equal(readPersonalProgress(storage)[publicItem.id], undefined)
   assert.equal(Object.keys(readPersonalProgress({ getItem: () => '{bad json' })).length, 0)
+})
+
+
+test('editorial archive preserves public status and excludes the record from active, review, and active stats', () => {
+  const today = '2026-12-19'
+  const item = {
+    id: 'editorial-fixture', title: '范围外测试', category: 'testing', pool: 'cash',
+    status: 'open', deadline: '2027-01-01', checked_at: '2026-12-10T04:00:00Z',
+    editorial_archive: 'eligibility',
+  }
+  const filters = { query: '', pool: '', category: '', sort: 'deadline' }
+  assert.equal(effectiveStatus(item, today), 'open')
+  assert.deepEqual(reviewReasons(item, today), [])
+  for (const view of ['all', 'open', 'review', 'uncertain']) {
+    assert.deepEqual(filterOpportunities([item], { ...filters, view }, today), [])
+  }
+  assert.deepEqual(filterOpportunities([item], { ...filters, view: 'archive' }, today), [item])
+  assert.deepEqual(statistics({ opportunities: [item], archives: [], sources: [] }, today).slice(0, 2).map(([, n]) => n), [0, 0])
 })

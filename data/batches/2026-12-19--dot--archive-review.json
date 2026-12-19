@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-19",
+  "producer": "dot",
+  "run_id": "archive-review",
+  "outcome": "complete",
+  "channels": [
+    "www.lehezhuan.com"
+  ],
+  "note": "复核一条已有访谈招募的公开关闭状态；未执行当日全量日搜。",
+  "items": [
+    {
+      "url": "https://www.lehezhuan.com/chengren-tongshi-xuexi-xiaozuhui-250.html",
+      "same_as": null,
+      "title": "成人通识学习线上小组访谈",
+      "summary": "约两小时线上小组访谈，招募要求提供通识课程付费凭证。",
+      "pool": "cash",
+      "category": "research",
+      "region": "中国大陆·线上",
+      "pay": {
+        "type": "fixed",
+        "terms": "人民币250元"
+      },
+      "deadline": null,
+      "status": "closed",
+      "checked_at": "2026-12-19T08:09:19Z",
+      "evidence": "公开招募页的活动速览显示「已停止」，并列活动时间为 2026 年 12 月 3 日。"
+    }
+  ]
+}

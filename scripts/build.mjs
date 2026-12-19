@@ -2,7 +2,7 @@ import { createHash } from 'node:crypto'
 import { cp, mkdir, readFile, readdir, writeFile } from 'node:fs/promises'
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { categories, payTypes, pools, todayInShanghai } from '../site/model.js'
+import { categories, editorialArchiveReasons, payTypes, pools, todayInShanghai } from '../site/model.js'
 
 const producers = ['chatgpt', 'dot', 'codex']
 const outcomes = ['complete', 'partial', 'failed']
@@ -163,14 +163,33 @@ export async function build(root, output, revision = null) {
       `${fields.batch}: multiple observations of the same opportunity`)
     history.push(item)
   }
+  const editorial = new Map()
+  const editorialPath = join(root, 'data', 'editorial-archive.json')
+  const editorialRaw = await readFile(editorialPath, 'utf8').catch(error => {
+    if (error.code === 'ENOENT') return '[]'
+    throw error
+  })
+  const editorialEntries = JSON.parse(editorialRaw)
+  check(Array.isArray(editorialEntries), 'Expected editorial archive array')
+  for (const entry of editorialEntries) {
+    fields(entry, ['url', 'source_item_id', 'reason'])
+    check(entry.source_item_id === null || (typeof entry.source_item_id === 'string' &&
+      /^[a-z0-9][a-z0-9_-]{0,79}$/.test(entry.source_item_id)), 'Invalid editorial archive source item ID')
+    check(Object.hasOwn(editorialArchiveReasons, entry.reason), 'Invalid editorial archive reason')
+    const identity = aliases.get(sourceIdentity(canonicalUrl(entry.url), entry.source_item_id ?? undefined))
+    check(identity && !editorial.has(identity), 'Unknown or duplicate editorial archive opportunity')
+    editorial.set(identity, entry.reason)
+  }
   const opportunities = [...records].map(([identity, history]) => {
     const last = history.at(-1)
+    const reason = editorial.get(identity)
     const host = new URL(last.url).hostname
     if (!sources.has(host)) sources.set(host, { host, searches: 0, last_searched: null, opportunities: 0 })
     sources.get(host).opportunities++
     return {
       ...last, id: createHash('sha256').update(identity).digest('hex').slice(0, 20),
       first_seen: history[0].checked_at, history: [...history].reverse(),
+      ...(reason ? { editorial_archive: reason } : {}),
     }
   }).sort((a, b) => b.checked_at.localeCompare(a.checked_at) || a.id.localeCompare(b.id))
   await mkdir(output, { recursive: true })

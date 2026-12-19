@@ -1,4 +1,4 @@
-import { categories, effectiveStatus, filterOpportunities, payTypes, pools, personalStatuses, readPersonalProgress, reviewReasons, savePersonalProgress, statistics, statuses, todayInShanghai } from './model.js'
+import { categories, editorialArchiveReasons, effectiveStatus, isArchived, filterOpportunities, payTypes, pools, personalStatuses, readPersonalProgress, reviewReasons, savePersonalProgress, statistics, statuses, todayInShanghai } from './model.js'
 
 const get = id => document.getElementById(id)
 const dateTime = new Intl.DateTimeFormat('zh-CN', { timeZone: 'Asia/Shanghai', dateStyle: 'medium', timeStyle: 'short' })
@@ -47,6 +47,9 @@ function card(item, today, progress, onProgress, reviewView) {
   article.id = `opportunity-${item.id}`
   const heading = el('div', undefined, 'entry-header')
   heading.append(el('h3', item.title), el('span', statuses[effectiveStatus(item, today)], 'badge'))
+  if (Object.hasOwn(editorialArchiveReasons, item.editorial_archive)) {
+    heading.append(el('span', '编辑归档', 'badge'))
+  }
   const reasons = reviewReasons(item, today)
   if (reasons.length) heading.append(el('span', '待复核', 'badge review'))
   const pay = item.pay ? `${payTypes[item.pay.type]} · ${item.pay.terms}` : '报酬待确认'
@@ -58,6 +61,9 @@ function card(item, today, progress, onProgress, reviewView) {
   const actions = el('div', undefined, 'entry-actions')
   actions.append(original(item.url, reviewView ? '打开原公告复核' : '查看原始公告'), progressControl(item, progress, onProgress))
   article.append(actions)
+  if (Object.hasOwn(editorialArchiveReasons, item.editorial_archive)) {
+    article.append(el('p', `归档原因：${editorialArchiveReasons[item.editorial_archive]}`, 'meta'))
+  }
   if (reviewView && reasons.length) {
     const checklist = el('div', undefined, 'review-checklist')
     checklist.append(el('p', `复核原因：${reasons.join('、')}`, 'meta'),
@@ -213,9 +219,11 @@ async function init() {
       const hash = window.location.hash
       if (!/^#opportunity-[a-z0-9-]{1,80}$/.test(hash)) return
       const id = hash.slice(1)
-      if (!data.opportunities.some(item => `opportunity-${item.id}` === id)) return
+      const target = data.opportunities.find(item => `opportunity-${item.id}` === id)
+      if (!target) return
       if (!get(id)) {
         get('filters').reset()
+        if (isArchived(target, today)) get('view').value = 'archive'
         render()
       }
       requestAnimationFrame(() => get(id)?.scrollIntoView({ block: 'start' }))
