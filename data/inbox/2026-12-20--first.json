@@ -1,0 +1,28 @@
+{
+  "outcome": "partial",
+  "channels": [
+    "sohu.com",
+    "meetguang.com",
+    "whhlyt.hunan.gov.cn"
+  ],
+  "note": "首条核验：株洲旅发大会口号征集。",
+  "items": [
+    {
+      "url": "https://m.sohu.com/a/1108601768_99985683",
+      "same_as": null,
+      "title": "第八届湖南旅游发展大会主题口号征集",
+      "summary": "面向社会征集体现株洲工业旅游特色的原创口号，4至12字，附500字以内创意说明。",
+      "pool": "prize",
+      "category": "writing",
+      "region": "中国大陆·线上",
+      "pay": {
+        "type": "prize",
+        "terms": "人民币最佳奖20000元，入围奖10名各5000元，税前"
+      },
+      "deadline": "2026-12-28",
+      "status": "open",
+      "checked_at": "2026-12-20T01:15:39Z",
+      "evidence": "文旅湖南于12月1日发布征集公告，明确对象、奖金及截止日期。AI辅助规则未明确。"
+    }
+  ]
+}
