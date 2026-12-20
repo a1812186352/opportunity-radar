@@ -1,0 +1,49 @@
+{
+  "outcome": "partial",
+  "channels": [
+    "sohu.com",
+    "meetguang.com",
+    "whhlyt.hunan.gov.cn",
+    "zjmtcn.com",
+    "hackathon.thenight-watch.com",
+    "hack123.henryht.sh",
+    "1zj.com"
+  ],
+  "note": "已核验口号征集及一项待复核公告；现金流、海外资格及其他候选尚未充分核实。",
+  "items": [
+    {
+      "url": "https://m.sohu.com/a/1108601768_99985683",
+      "same_as": null,
+      "title": "第八届湖南旅游发展大会主题口号征集",
+      "summary": "面向社会征集体现株洲工业旅游特色的原创口号，4至12字，附500字以内创意说明。",
+      "pool": "prize",
+      "category": "writing",
+      "region": "中国大陆·线上",
+      "pay": {
+        "type": "prize",
+        "terms": "人民币最佳奖20000元，入围奖10名各5000元，税前"
+      },
+      "deadline": "2026-12-28",
+      "status": "open",
+      "checked_at": "2026-12-20T01:15:39Z",
+      "evidence": "文旅湖南于12月1日发布征集公告，明确对象、奖金及截止日期。AI辅助规则未明确。"
+    },
+    {
+      "url": "https://mp.weixin.qq.com/s/Pa6NxiqDUvoH2M_mepCGzw",
+      "same_as": null,
+      "title": "井研柑橘宣传广告语征集",
+      "summary": "原创未发表广告语10字以内，附300字以内说明，每人最多3条。入选作品著作权归主办方。",
+      "pool": "prize",
+      "category": "writing",
+      "region": "中国大陆·线上",
+      "pay": {
+        "type": "prize",
+        "terms": "人民币3000元每名，共2名，税前"
+      },
+      "deadline": "2026-12-20",
+      "status": "uncertain",
+      "checked_at": "2026-12-20T01:15:39Z",
+      "evidence": "征集码头转载井研县农业农村局12月3日公告并提供公众号原文链接。原页未独立核验，今日截止具体时刻及AI规则未确认。"
+    }
+  ]
+}
