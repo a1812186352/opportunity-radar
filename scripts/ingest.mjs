@@ -52,7 +52,7 @@ export function prepare(input, name, data) {
   return { file, batch, review, skipped }
 }
 
-export async function ingest(root) {
+export async function ingest(root, { onRejected } = {}) {
   const inbox = join(root, 'data/inbox'), folder = join(root, 'data/batches')
   const existing = new Set(await readdir(folder))
   const names = (await readdir(inbox)).filter(n => /^\d{4}-\d{2}-\d{2}--(first|daily)\.json$/.test(n))
@@ -76,11 +76,9 @@ export async function ingest(root) {
         if (created.at(-1) === name.replace('--','--chatgpt--'))
           await rm(join(folder,created.pop()))
         rejected.push(name)
-        console.warn('::warning::Rejected receipt ' + name + ' (schema, size or identity check failed)')
       }
     }
-    if (rejected.length && process.env.GITHUB_OUTPUT)
-      await appendFile(process.env.GITHUB_OUTPUT, 'rejected=' + rejected.join(',') + '\n')
+    if (rejected.length) await onRejected?.(rejected)
     return created
   } catch (error) {
     for (const file of created) await rm(join(folder,file))
@@ -88,4 +86,16 @@ export async function ingest(root) {
   } finally { await rm(temp,{recursive:true,force:true}) }
 }
 
-if (resolve(process.argv[1] ?? '') === fileURLToPath(import.meta.url)) await ingest(process.cwd())
+// Only the CLI owns workflow outputs. Importers may run inside the same Actions step.
+async function reportRejected(names) {
+  for (const name of names) {
+    console.warn('::warning::Rejected receipt ' + name + ' (schema, size or identity check failed)')
+  }
+  if (process.env.GITHUB_OUTPUT) {
+    await appendFile(process.env.GITHUB_OUTPUT, 'rejected=' + names.join(',') + '\n')
+  }
+}
+
+if (resolve(process.argv[1] ?? '') === fileURLToPath(import.meta.url)) {
+  await ingest(process.cwd(), { onRejected: reportRejected })
+}

@@ -1,5 +1,7 @@
 import assert from 'node:assert/strict'
+import { spawnSync } from 'node:child_process'
 import { createHash } from 'node:crypto'
+import { fileURLToPath } from 'node:url'
 import { mkdtemp, mkdir, writeFile, cp, readFile, rm } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
@@ -226,4 +228,32 @@ inboxTest('checkpoint, replay, changed terms, ambiguous titles and invalid input
   checkInbox.throws(()=>run({summary:'mail@example.org'}))
   checkInbox.throws(()=>run({checked_at:item.checked_at}))
   checkInbox.throws(()=>checkDailyBatch({archives:[{file:'2026-12-19--chatgpt--first.json'}]},'2026-12-19'),/Checkpoint/)
+})
+
+test('only CLI ingestion exports rejected receipts to the Actions step', async t => {
+  const root = await mkdtemp(join(tmpdir(), 'radar-output-'))
+  t.after(() => rm(root, { recursive: true, force: true }))
+  await mkdir(join(root, 'data/batches'), { recursive: true })
+  await mkdir(join(root, 'data/inbox'))
+  await cp('site', join(root, 'site'), { recursive: true })
+  const receipt = '2026-12-18--daily.json'
+  await writeFile(join(root, 'data/inbox', receipt), '{}')
+  const output = join(root, 'step-output')
+  await writeFile(output, 'prior=ok\n')
+
+  // Tests inherit the same output path as the CLI in process-inbox.sh.
+  const script = new URL('./ingest.mjs', import.meta.url)
+  const run = args => {
+    const child = spawnSync(process.execPath, args, {
+      cwd: root, encoding: 'utf8', env: { ...process.env, GITHUB_OUTPUT: output },
+    })
+    assert.equal(child.status, 0, child.stderr)
+    return child.stderr
+  }
+  const imported = run(['--input-type=module', '-e',
+    'import { ingest } from ' + JSON.stringify(script.href) + '; await ingest(process.cwd())'])
+  assert.equal(await readFile(output, 'utf8'), 'prior=ok\n')
+  assert.doesNotMatch(imported, /::warning::/)
+  assert.match(run([fileURLToPath(script)]), /::warning::Rejected receipt/)
+  assert.equal(await readFile(output, 'utf8'), 'prior=ok\nrejected=' + receipt + '\n')
 })
