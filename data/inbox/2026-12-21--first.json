@@ -1,0 +1,26 @@
+{
+  "outcome": "partial",
+  "channels": [
+    "hirexlabs.com"
+  ],
+  "note": "首条核验：招聘方公开岗位，收款条件待确认。",
+  "items": [
+    {
+      "url": "https://www.hirexlabs.com/jobs/chinese-simplified-quality-assurance-lead-qal/",
+      "same_as": null,
+      "title": "简体中文 AI 质量评估负责人（HirexLabs）",
+      "summary": "远程合同岗位，评估模型回答、翻译质量和推理错误，提供结构化英文反馈，每周至少10小时，需相关实践经验。",
+      "pool": "cash",
+      "category": "testing",
+      "region": "中国大陆 · 远程",
+      "pay": {
+        "type": "fixed",
+        "terms": "最高35美元/小时，实际费率按项目确定，审核通过后按付款周期支付"
+      },
+      "deadline": null,
+      "status": "uncertain",
+      "checked_at": "2026-12-21T01:49:35Z",
+      "evidence": "招聘方页面明确中国申请资格、费率上限及筛选流程；实际项目名额、收款渠道、提现费用和具体费率未核实。"
+    }
+  ]
+}
