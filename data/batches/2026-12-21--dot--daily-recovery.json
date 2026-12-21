@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-21",
+  "producer": "dot",
+  "run_id": "daily-recovery",
+  "outcome": "partial",
+  "channels": [
+    "appenexperts.com",
+    "help.crowdgen.com",
+    "apply.workable.com"
+  ],
+  "note": "当天首条已上线，完整日报未交接。本次仅从晨报补核两项原始招募，不重复收录首条。",
+  "items": [
+    {
+      "same_as": null,
+      "pool": "cash",
+      "category": "data",
+      "deadline": null,
+      "checked_at": "2026-12-21T02:54:59Z",
+      "url": "https://appenexperts.com/arcanine-zh-cn/",
+      "title": "Appen Experts Arcanine 普通话转录校对",
+      "summary": "核对机器生成的普通话转录稿、时间轴、说话人和语段标签。面向居住在中国的普通话母语者，每周约20小时，须通过资格测试和身份验证。",
+      "region": "中国 · 远程",
+      "pay": {
+        "type": "fixed",
+        "terms": "最高6.97美元/小时，经 Upwork 按月结算；须有或愿意注册 Upwork 账号。"
+      },
+      "status": "open",
+      "evidence": "CrowdGen 官方支持中心确认迁移至 Appen Experts；项目原始招聘页列明居住地、工时、资格测试及 Upwork 结算，并提供申请入口。"
+    },
+    {
+      "same_as": null,
+      "pool": "cash",
+      "category": "data",
+      "deadline": null,
+      "checked_at": "2026-12-21T02:54:59Z",
+      "url": "https://apply.workable.com/chemin/j/C5CFCDFCCA/",
+      "title": "Chemin 普通话音频切分与标注",
+      "summary": "切分普通话和英语混合音频、标注或质检；需简体中文、英语及至少95%准确率，先通过测评和培训。目前招募候选人员。",
+      "region": "马来西亚及其他符合条件地区 · 远程",
+      "pay": {
+        "type": "fixed",
+        "terms": "执行预计最高4美元/小时，质检预计最高6美元/小时；按验收通过的任务结算。"
+      },
+      "status": "uncertain",
+      "evidence": "雇主 Workable 招聘页的公开索引载有项目与结算条款；未明确中国大陆资格、收款渠道及实际可分配任务。"
+    }
+  ]
+}
