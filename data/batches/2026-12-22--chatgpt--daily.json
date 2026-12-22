@@ -1,0 +1,53 @@
+{
+  "outcome": "partial",
+  "channels": [
+    "zjmtcn.com",
+    "meetguang.com",
+    "1zhengji.com",
+    "1zj.com",
+    "mp.weixin.qq.com",
+    "sina.cn",
+    "0gsf.com",
+    "remoteapply.ai",
+    "jobicy.com",
+    "humanswanted.io",
+    "airwork.ai",
+    "jtlabs.ai",
+    "gongzuo.hk",
+    "remotesource.com",
+    "remotoia.com",
+    "sorce.jobs",
+    "jobapplier.co",
+    "himalayas.app",
+    "zhengjinews.com",
+    "fzxx.net",
+    "voc.com.cn",
+    "hubeidaily.net",
+    "library.hb.cn",
+    "sohu.com"
+  ],
+  "note": "去重或旧快照 1，待核对 0。文学征集及AI评测检索部分完成；海外资格收款、长期资产与历史复核不足。",
+  "items": [
+    {
+      "url": "https://www.sina.cn/news/detail/5348820013812221.html",
+      "same_as": null,
+      "title": "第十届冷湖科幻文学奖",
+      "summary": "面向全国征集包含冷湖元素的科幻小说，短篇5000至15000字，中篇30000至50000字。",
+      "pool": "prize",
+      "category": "writing",
+      "region": "中国大陆 · 线上",
+      "pay": {
+        "type": "prize",
+        "terms": "人民币短篇1万至5万元，中篇4万至8万元，竞争性奖金"
+      },
+      "deadline": "2027-01-01",
+      "status": "open",
+      "checked_at": "2026-12-22T01:37:15Z",
+      "evidence": "联合主办方八光分文化认证微博2026年9月30日发布本届征文公告，列明字数、奖金和截止日期；版权及AI细则待确认。"
+    }
+  ],
+  "schema_version": 1,
+  "date": "2026-12-22",
+  "producer": "chatgpt",
+  "run_id": "daily"
+}
