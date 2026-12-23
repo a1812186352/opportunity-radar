@@ -1,0 +1,64 @@
+{
+  "outcome": "partial",
+  "channels": [
+    "jiangsu.gov.cn",
+    "jstv.com",
+    "voc.com.cn",
+    "meetguang.com",
+    "hirexlabs.com",
+    "striderecruit.com",
+    "jobicy.com",
+    "vettedlance.com",
+    "airwork.ai",
+    "guanyinshan.com",
+    "qmzhengji.com",
+    "zjmtcn.com",
+    "aibetas.com",
+    "cctv.com",
+    "code.python88.com",
+    "granshan.com",
+    "cugb.edu.cn",
+    "zjhzu.edu.cn"
+  ],
+  "note": "核实两项赛事，海外具体订单收款、地方委托及长期资产覆盖不足；历史查重交由Actions。",
+  "items": [
+    {
+      "url": "https://www.jiangsu.gov.cn/art/2026/12/6/art_93367_11871062.html",
+      "same_as": null,
+      "title": "2026—2027紫金奖·AIGC创意大赛",
+      "summary": "全球创作者可参加短视频或中长视频赛道，设大众组、高校组及专业组。初赛接受2026年1月1日后完成作品，传播效果纳入评审。",
+      "pool": "prize",
+      "category": "creative",
+      "region": "中国大陆及海外",
+      "pay": {
+        "type": "prize",
+        "terms": "人民币1万至5万元常规奖，黑客松特别大奖100万元（1名）"
+      },
+      "deadline": "2027-03-31",
+      "status": "open",
+      "checked_at": "2026-12-23T01:54:00Z",
+      "evidence": "江苏省政府启动公告及主办方赛事官网 https://hd3.jstv.com/zijinaigc/index.html 确认征集时间、组别和现金奖金；费用、版权及发放时间待确认。"
+    },
+    {
+      "url": "https://m.voc.com.cn/xhn/news/202612/34426098.html",
+      "same_as": null,
+      "title": "2027新时代的春联原创大赛",
+      "summary": "全球公开征联，单边不超过13字，每人最多5副，要求完全原创，禁止一稿多投。通过新湖南客户端专题投稿。",
+      "pool": "prize",
+      "category": "writing",
+      "region": "中国大陆及海外",
+      "pay": {
+        "type": "prize",
+        "terms": "税前人民币一等奖5000元（3名）、二等奖2000元（10名）、三等奖1000元（20名）、人气奖1000元（10名）"
+      },
+      "deadline": "2026-12-25",
+      "status": "open",
+      "checked_at": "2026-12-23T01:54:00Z",
+      "evidence": "新湖南客户端启动公告列明奖金、截止日期、作品要求及投稿渠道；后续报道已收到超过3000副作品。AI规则、版权和具体截止时刻未明确。"
+    }
+  ],
+  "schema_version": 1,
+  "date": "2026-12-23",
+  "producer": "chatgpt",
+  "run_id": "daily"
+}
