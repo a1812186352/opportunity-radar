@@ -1,0 +1,26 @@
+{
+  "outcome": "partial",
+  "channels": [
+    "jiangsu.gov.cn"
+  ],
+  "note": "首条核验：官方启动公告，奖金构成及细则待确认。",
+  "items": [
+    {
+      "url": "https://www.jiangsu.gov.cn/art/2026/12/6/art_93367_11871062.html",
+      "same_as": null,
+      "title": "2026—2027紫金奖·AIGC创意大赛",
+      "summary": "面向社会征集AIGC视听作品，征集期2026年12月5日至2027年3月31日。具体赛道、费用和奖金细则待核实。",
+      "pool": "prize",
+      "category": "creative",
+      "region": "中国大陆",
+      "pay": {
+        "type": "prize",
+        "terms": "最高奖励人民币100万元，现金构成待核实"
+      },
+      "deadline": "2027-03-31",
+      "status": "uncertain",
+      "checked_at": "2026-12-23T01:53:38Z",
+      "evidence": "江苏省政府网站12月6日发布启动消息，明确征集对象、截止日期及最高奖励；未列完整参赛细则。"
+    }
+  ]
+}
