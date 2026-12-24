@@ -1,0 +1,38 @@
+{
+  "outcome": "partial",
+  "channels": [
+    "sjtu.edu.cn",
+    "gz.people.com.cn",
+    "pixmax.cn",
+    "gasdc.gzdex.com.cn",
+    "datahub.ac.cn",
+    "github.com",
+    "zhmu.cn",
+    "meetguang.com",
+    "code.python88.com"
+  ],
+  "note": "去重或旧快照 1，待核对 0。奖金赛事两项；现金流、海外付款及长期资产覆盖不足，贵州赛事官网读取失败，历史复核未完成。",
+  "items": [
+    {
+      "url": "https://gasdc.gzdex.com.cn/",
+      "same_as": null,
+      "title": "数生光影数智AI短剧大赛",
+      "summary": "征集融入贵州元素的AI短剧，文化根脉、时代风采、山水黔韵三个方向。创作支持平台公布报名和交片截至2027年2月27日。",
+      "pool": "prize",
+      "category": "creative",
+      "region": "中国大陆 · 线上",
+      "pay": {
+        "type": "prize",
+        "terms": "人民币5000—100000元，16个奖项，总奖金34万元"
+      },
+      "deadline": "2027-02-27",
+      "status": "uncertain",
+      "checked_at": "2026-12-24T01:39:14Z",
+      "evidence": "人民网贵州频道11月8日报道确认赛事和奖金，创作支持单位Pixmax公布截止日期及个人或团体积分支持。官方报名站本轮无法读取，个人资格、费用、版权及完整交片规则待核实。"
+    }
+  ],
+  "schema_version": 1,
+  "date": "2026-12-24",
+  "producer": "chatgpt",
+  "run_id": "daily"
+}

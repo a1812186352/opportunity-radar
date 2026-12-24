@@ -1,0 +1,30 @@
+{
+  "outcome": "partial",
+  "channels": [
+    "sjtu.edu.cn"
+  ],
+  "note": "首条核验：上海交通大学官方征稿启事，线下复赛成本已标明。",
+  "items": [
+    {
+      "url": "https://www.sjtu.edu.cn/tg/20260930/226353.html",
+      "same_as": null,
+      "title": "第二十五届文治杯大学生写作大赛",
+      "summary": "全国高校在校生可投简体中文小说或散文，每篇3500—8000字。初赛线上，入围者须于2027年2月14日赴上海交通大学现场写作，交通食宿自理。禁止AI替代核心构思和主要创作。",
+      "pool": "prize",
+      "category": "writing",
+      "region": "中国大陆 · 初赛线上、复赛上海",
+      "pay": {
+        "type": "prize",
+        "terms": "人民币5000元、3000元、800元，按最终评奖结果发放"
+      },
+      "deadline": "2026-12-31",
+      "status": "open",
+      "checked_at": "2026-12-24T01:39:14Z",
+      "evidence": "上海交通大学2026年9月30日官方征稿启事明确参赛资格、截止时间、奖金、免费报名及自费线下复赛要求。"
+    }
+  ],
+  "schema_version": 1,
+  "date": "2026-12-24",
+  "producer": "chatgpt",
+  "run_id": "first"
+}
