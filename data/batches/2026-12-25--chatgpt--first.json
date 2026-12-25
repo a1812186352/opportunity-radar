@@ -1,0 +1,33 @@
+{
+  "outcome": "partial",
+  "channels": [
+    "xdwh.net",
+    "zhwyw.net",
+    "python88.com",
+    "meetguang.com"
+  ],
+  "note": "首条核验：两份完整征集启事转载相互印证，原始页面待确认。",
+  "items": [
+    {
+      "url": "https://www.xdwh.net/index.php?a=show&c=index&catid=16&id=2147&m=content",
+      "same_as": null,
+      "title": "第五届屈原杯诗歌征集",
+      "summary": "面向国内外汉语诗歌作者，新诗组诗最多5首且总计不超过100行，旧体诗1—3首（组）。原创首发，禁止AI创作。获奖作品版权及使用权归主办方。",
+      "pool": "prize",
+      "category": "writing",
+      "region": "中国大陆·线上",
+      "pay": {
+        "type": "prize",
+        "terms": "税前人民币5000—20000元，共14个现金奖"
+      },
+      "deadline": "2026-12-31",
+      "status": "uncertain",
+      "checked_at": "2026-12-25T01:11:36Z",
+      "evidence": "文化世界转载协办方三峡文学完整征集启事，中华文艺网转载中国诗歌学会公告相互印证；主办方原始页面未独立核验。"
+    }
+  ],
+  "schema_version": 1,
+  "date": "2026-12-25",
+  "producer": "chatgpt",
+  "run_id": "first"
+}

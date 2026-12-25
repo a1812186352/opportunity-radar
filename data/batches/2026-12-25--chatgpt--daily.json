@@ -1,0 +1,38 @@
+{
+  "outcome": "partial",
+  "channels": [
+    "xdwh.net",
+    "zhwyw.net",
+    "python88.com",
+    "meetguang.com",
+    "sdscxh.com",
+    "zgshige.com",
+    "zhong-ai.com",
+    "huodouai.com",
+    "bjd.com.cn"
+  ],
+  "note": "去重或旧快照 1，待核对 0。核验两项诗歌赛事；AI评测原始任务及在校生资格待核实，长期资产与海外覆盖不足。",
+  "items": [
+    {
+      "url": "https://sdscxh.com/sczw_info?id=129",
+      "same_as": null,
+      "title": "第四届清照杯全国诗词大奖赛",
+      "summary": "全国征集格律诗或词，每人限一首，禁止AI创作，作者保留著作权及署名权，主办方享获奖作品展览出版及媒体发布权。官网投稿。",
+      "pool": "prize",
+      "category": "writing",
+      "region": "中国大陆·线上",
+      "pay": {
+        "type": "prize",
+        "terms": "人民币1000—10000元，共29个现金奖"
+      },
+      "deadline": "2027-01-10",
+      "status": "open",
+      "checked_at": "2026-12-25T01:11:36Z",
+      "evidence": "主办方山东诗词学会12月2日发布完整规则，明确全国征稿、现金奖及截止日期。"
+    }
+  ],
+  "schema_version": 1,
+  "date": "2026-12-25",
+  "producer": "chatgpt",
+  "run_id": "daily"
+}
