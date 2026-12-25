@@ -1,0 +1,51 @@
+{
+  "outcome": "partial",
+  "channels": [
+    "xdwh.net",
+    "zhwyw.net",
+    "python88.com",
+    "meetguang.com",
+    "sdscxh.com",
+    "zgshige.com",
+    "zhong-ai.com",
+    "huodouai.com",
+    "bjd.com.cn"
+  ],
+  "note": "核验两项诗歌赛事；AI评测原始任务及在校生资格待核实，长期资产与海外覆盖不足。",
+  "items": [
+    {
+      "url": "https://www.xdwh.net/index.php?a=show&c=index&catid=16&id=2147&m=content",
+      "same_as": null,
+      "title": "第五届屈原杯诗歌征集",
+      "summary": "面向国内外汉语诗歌作者，新诗组诗最多5首且总计不超过100行，旧体诗1—3首（组）。原创首发，禁止AI创作。获奖作品版权及使用权归主办方。",
+      "pool": "prize",
+      "category": "writing",
+      "region": "中国大陆·线上",
+      "pay": {
+        "type": "prize",
+        "terms": "税前人民币5000—20000元，共14个现金奖"
+      },
+      "deadline": "2026-12-31",
+      "status": "uncertain",
+      "checked_at": "2026-12-25T01:11:36Z",
+      "evidence": "文化世界转载协办方三峡文学完整征集启事，中华文艺网转载中国诗歌学会公告相互印证；主办方原始页面未独立核验。"
+    },
+    {
+      "url": "https://sdscxh.com/sczw_info?id=129",
+      "same_as": null,
+      "title": "第四届清照杯全国诗词大奖赛",
+      "summary": "全国征集格律诗或词，每人限一首，禁止AI创作，作者保留著作权及署名权，主办方享获奖作品展览出版及媒体发布权。官网投稿。",
+      "pool": "prize",
+      "category": "writing",
+      "region": "中国大陆·线上",
+      "pay": {
+        "type": "prize",
+        "terms": "人民币1000—10000元，共29个现金奖"
+      },
+      "deadline": "2027-01-10",
+      "status": "open",
+      "checked_at": "2026-12-25T01:11:36Z",
+      "evidence": "主办方山东诗词学会12月2日发布完整规则，明确全国征稿、现金奖及截止日期。"
+    }
+  ]
+}
