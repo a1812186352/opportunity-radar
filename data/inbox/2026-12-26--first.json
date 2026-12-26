@@ -1,0 +1,30 @@
+{
+  "outcome": "partial",
+  "channels": [
+    "273500.com",
+    "cnyisai.com",
+    "ishejishi.com",
+    "python88.com",
+    "meetguang.com"
+  ],
+  "note": "首条核验：市委网信办公开征集令及完整规则相互印证。",
+  "items": [
+    {
+      "url": "https://www.273500.com/article/article_4257.html",
+      "same_as": null,
+      "title": "圣城杯·Hi邹城文旅AI创意大赛",
+      "summary": "面向个人及最多5人团队征集AI文旅短视频和文创/IP设计。短视频30–180秒，1080P以上，附脚本及说明；设计提交高清效果图。使用AI须披露工具及生成部分。网络投票结合专家评审。",
+      "pool": "prize",
+      "category": "creative",
+      "region": "中国大陆 · 线上",
+      "pay": {
+        "type": "prize",
+        "terms": "人民币500–5000元；文创设计奖1000–2000元，评审获奖后兑现"
+      },
+      "deadline": "2027-01-10",
+      "status": "open",
+      "checked_at": "2026-12-26T01:38:25Z",
+      "evidence": "邹城网12月9日刊载市委网信办征集令，公开主办单位、赛道及报名方式；完整公告转载列明截止日期、个人资格和现金奖项。报名费用及发奖时点待确认。"
+    }
+  ]
+}
