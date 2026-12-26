@@ -1,0 +1,84 @@
+{
+  "outcome": "partial",
+  "channels": [
+    "273500.com",
+    "cnyisai.com",
+    "ishejishi.com",
+    "python88.com",
+    "meetguang.com",
+    "caferemote.com",
+    "vettedlance.com",
+    "alignerr.com",
+    "hirexlabs.com",
+    "remotefolio.io",
+    "experts.afterquery.com",
+    "openjob.tech",
+    "seiguan.com",
+    "zjmtcn.com",
+    "cbgc.scol.com.cn",
+    "thepaper.cn",
+    "1zj.com",
+    "shixiseng.com",
+    "airwork.ai",
+    "yongzhoudao.com",
+    "sensetime.com"
+  ],
+  "note": "去重或旧快照 1，待核对 0。部分检索：核实文旅AI征集及AI研究审核岗位，另有两项口号公告快照。海外收款、长期资产、历史复核及具体外包覆盖不足。",
+  "items": [
+    {
+      "url": "https://experts.afterquery.com/apply/mandarin-experts",
+      "same_as": null,
+      "title": "AfterQuery 中英双语AI研究表格审核员",
+      "summary": "异步审核AI研究表格，逐项核对原始来源并补充遗漏资料。每项约1.5–2小时，每周10–20小时，无专业学位要求，须通过资格评估。",
+      "pool": "cash",
+      "category": "research",
+      "region": "远程 · 中国大陆资格待确认",
+      "pay": {
+        "type": "fixed",
+        "terms": "公告标示50美元/小时，项目制审核；实际结算与提现待确认"
+      },
+      "deadline": null,
+      "status": "uncertain",
+      "checked_at": "2026-12-26T01:38:25Z",
+      "evidence": "招聘方申请页列明费率、任务和资格；12月24日第三方索引仍有该岗位。大陆资格、实际任务量、收款和AI辅助规则未确认。"
+    },
+    {
+      "url": "https://seiguan.com/callfs/8121.html",
+      "same_as": null,
+      "title": "百里洲生态岛宣传口号征集",
+      "summary": "全国个人可参加，主口号不超过12字，可附1–3条子口号，每人最多3组。原创未发表，AI辅助须披露工具及人工修改比例。专家评审70%、网络投票30%。免费。",
+      "pool": "prize",
+      "category": "writing",
+      "region": "湖北枝江 · 全国线上",
+      "pay": {
+        "type": "prize",
+        "terms": "人民币主口号采用奖10000元1名，副口号采用奖3000元3名"
+      },
+      "deadline": "2026-12-28",
+      "status": "uncertain",
+      "checked_at": "2026-12-26T01:38:25Z",
+      "evidence": "12月20日完整公告快照与12月19日征集码头转载相符；主办方原始页面及具体截止时刻未核实。获奖作品著作财产权归主办方。"
+    },
+    {
+      "url": "https://cbgc.scol.com.cn/news/8246668",
+      "same_as": null,
+      "title": "老峨山景区品牌口号征集",
+      "summary": "面向全网征集10字以内原创首发口号，附100字以内创意说明，PDF投稿。专家评审70%、网络投票30%。",
+      "pool": "prize",
+      "category": "writing",
+      "region": "四川丹棱 · 全国线上",
+      "pay": {
+        "type": "prize",
+        "terms": "人民币冠军30000元1名，其余参与奖为文创实物"
+      },
+      "deadline": "2027-01-19",
+      "status": "uncertain",
+      "checked_at": "2026-12-26T01:38:25Z",
+      "evidence": "川观新闻12月22日及红星新闻12月23日向文旅部门核实的报道均列1月19日截止；早期索引列12月30日，主办方原页、版权及AI规则待核实。"
+    }
+  ],
+  "schema_version": 1,
+  "date": "2026-12-26",
+  "producer": "chatgpt",
+  "run_id": "daily"
+}
