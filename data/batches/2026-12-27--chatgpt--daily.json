@@ -1,0 +1,58 @@
+{
+  "outcome": "partial",
+  "channels": [
+    "ai-zhibao.cn",
+    "docs.afterquery.com",
+    "experts.afterquery.com",
+    "freelancer.com",
+    "github.com",
+    "aipaylist.com",
+    "remoteapply.ai",
+    "aitraining.jobs",
+    "earnington.com",
+    "evalgigs.com",
+    "aiworkexpert.com",
+    "digino.org",
+    "projecthire.ai",
+    "credentialwork.com",
+    "reddit.com"
+  ],
+  "note": "去重或旧快照 1，待核对 0。重点检索AI辅助交付订单，复核AfterQuery付款限制；平台提现、AI许可、悬赏及奖金和资产池覆盖不足。",
+  "items": [
+    {
+      "url": "https://experts.afterquery.com/apply/mandarin-experts",
+      "same_as": null,
+      "title": "AfterQuery 中英双语 AI 研究表格审核员",
+      "summary": "公开付款国家规则明确排除中国大陆银行账户，香港单列支持；官方 onboarding 要求不支持国家人员不要开始。职位原页本轮不可读，未证实全球关闭。",
+      "pool": "cash",
+      "category": "research",
+      "region": "远程·中国大陆收款不支持",
+      "pay": null,
+      "deadline": null,
+      "status": "uncertain",
+      "checked_at": "2026-12-27T01:16:34Z",
+      "evidence": "官方 https://docs.afterquery.com/articles/payments-taxes/payment-countries 明列 China 不支持；官方 onboarding 同样要求不要开始。原职位链接本轮访问失败。"
+    },
+    {
+      "url": "https://www.freelancer.com/projects/data-analysis/clean-consolidate-excel-data",
+      "same_as": null,
+      "title": "Excel 数据清洗与合并",
+      "summary": "合并多个工作簿，保留重复记录首次出现项，统一日期名称格式，修正可确认的缺失错误，交付清洁Excel。AI可辅助脚本和校验；人工估计30–90分钟，数据规模未知。",
+      "pool": "cash",
+      "category": "data",
+      "region": "远程·大陆资格待核验",
+      "pay": {
+        "type": "fixed",
+        "terms": "印度卢比750–1250每小时，公开竞标预算，实际工时及付款待约定"
+      },
+      "deadline": null,
+      "status": "uncertain",
+      "checked_at": "2026-12-27T01:16:34Z",
+      "evidence": "原项目40884138显示开放竞标、剩余6天，客户为新账号。付款保障、竞标费用、大陆提现及AI许可未核实。"
+    }
+  ],
+  "schema_version": 1,
+  "date": "2026-12-27",
+  "producer": "chatgpt",
+  "run_id": "daily"
+}
