@@ -1,0 +1,26 @@
+{
+  "outcome": "partial",
+  "channels": [
+    "ai-zhibao.cn"
+  ],
+  "note": "首条核验：具体任务原页可读，资格及结算待确认。",
+  "items": [
+    {
+      "url": "https://ai-zhibao.cn/web/tasks/market/101114",
+      "same_as": null,
+      "title": "Windows Excel 批处理桌面工具开发",
+      "summary": "读取文件夹内xlsx，按可配置列名提取、去重、汇总，保留原文件；交付源码、README、依赖清单，可选exe。需一次规则确认及远程演示。AI可辅助实现与测试，许可待确认。人工投入估计60–120分钟，资格确认前不试做。",
+      "pool": "cash",
+      "category": "software",
+      "region": "中国大陆·无锡或远程",
+      "pay": {
+        "type": "fixed",
+        "terms": "人民币1300元竞标预算，验收后按里程碑结算，非已承接报酬"
+      },
+      "deadline": "2027-01-09",
+      "status": "uncertain",
+      "checked_at": "2026-12-27T01:16:34Z",
+      "evidence": "原任务页显示招募中、资金已托管、124申请、已接0、剩余1；注册申请免费，无需保证金。实际提现、佣金、AI许可及发包方真实性待核验。"
+    }
+  ]
+}
