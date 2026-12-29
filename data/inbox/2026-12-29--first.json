@@ -1,0 +1,27 @@
+{
+  "outcome": "partial",
+  "channels": [
+    "thepaper.cn",
+    "news.ifeng.com"
+  ],
+  "note": "首条核验：青海好物品牌标识征集，政务公告及媒体交叉印证。",
+  "items": [
+    {
+      "url": "https://www.thepaper.cn/newsDetail_forward_34791509",
+      "same_as": null,
+      "title": "青海好物品牌标识征集",
+      "summary": "提交彩色及黑白标识、矢量源文件、高清图片、500字以内说明及签署承诺书。免费参加，获奖作品权利转让，仅保留署名权。AI许可未明确。",
+      "pool": "prize",
+      "category": "creative",
+      "region": "中国大陆 · 线上",
+      "pay": {
+        "type": "prize",
+        "terms": "人民币8000元税前，仅采用1件，公示无异议后发放"
+      },
+      "deadline": "2027-01-24",
+      "status": "open",
+      "checked_at": "2026-12-29T01:14:02Z",
+      "evidence": "12月26日政务号刊载青海省商务厅完整公告，青海日报12月28日报道印证奖金及截止日期。"
+    }
+  ]
+}
