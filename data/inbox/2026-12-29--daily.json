@@ -1,0 +1,90 @@
+{
+  "outcome": "partial",
+  "channels": [
+    "thepaper.cn",
+    "news.ifeng.com",
+    "jx.ifeng.com",
+    "seiguan.com",
+    "zjmtcn.com",
+    "1zj.com",
+    "1zhengji.com",
+    "logo8.cn",
+    "zhongguolian.vip",
+    "meetguang.com",
+    "freelancer.com",
+    "github.com",
+    "nlnet.nl",
+    "ai-zhibao.cn"
+  ],
+  "note": "三池及设计专项已搜索；长期资产资格、开源悬赏、AI评测与试玩、海外收款及历史复核覆盖不足。",
+  "items": [
+    {
+      "same_as": null,
+      "checked_at": "2026-12-29T01:14:02Z",
+      "url": "https://www.thepaper.cn/newsDetail_forward_34791509",
+      "title": "青海好物品牌标识征集",
+      "summary": "提交彩色及黑白标识、矢量源文件、高清图片、500字以内说明及签署承诺书。免费参加，获奖作品权利转让，仅保留署名权。AI许可未明确。",
+      "pool": "prize",
+      "category": "creative",
+      "region": "中国大陆 · 线上",
+      "pay": {
+        "type": "prize",
+        "terms": "人民币8000元税前，仅采用1件，公示无异议后发放"
+      },
+      "deadline": "2027-01-24",
+      "status": "open",
+      "evidence": "12月26日政务号刊载青海省商务厅完整公告，青海日报12月28日报道印证奖金及截止日期。"
+    },
+    {
+      "same_as": null,
+      "checked_at": "2026-12-29T01:14:02Z",
+      "url": "https://jx.ifeng.com/c/8zDRrCb4wMf",
+      "title": "山水武宁文旅宣传口号征集",
+      "summary": "4至16字口号，最多3条，每条附50至200字说明，原创首发，免费参加。获奖作品除署名权外权利归主办方。",
+      "pool": "prize",
+      "category": "writing",
+      "region": "中国大陆 · 线上",
+      "pay": {
+        "type": "prize",
+        "terms": "人民币采用奖20000元1名，网络热度奖1000至3000元共6名，税前"
+      },
+      "deadline": "2027-01-31",
+      "status": "open",
+      "evidence": "凤凰网江西刊载12月23日武宁县文化广电旅游局公告，赛观完整转载印证奖金；采用奖可空缺，AI许可未知。"
+    },
+    {
+      "same_as": null,
+      "checked_at": "2026-12-29T01:14:02Z",
+      "url": "https://ai-zhibao.cn/web/tasks/market/101110",
+      "title": "青岛餐饮门店营业数据月度统计与下月预测",
+      "summary": "清洗三家门店12个月流水，交付明细、月度汇总、可运行Python或R脚本及带误差范围的预测报告。预计周期5天。",
+      "pool": "cash",
+      "category": "data",
+      "region": "中国大陆 · 远程资格待确认",
+      "pay": {
+        "type": "fixed",
+        "terms": "人民币4300元展示预算，按里程碑结算，尚未承接"
+      },
+      "deadline": "2027-01-08",
+      "status": "uncertain",
+      "evidence": "原任务页显示招募中、预算及详细验收标准；平台实际付款、佣金、竞争人数、AI许可及数据授权未核实。"
+    },
+    {
+      "same_as": null,
+      "checked_at": "2026-12-29T01:14:02Z",
+      "url": "https://www.freelancer.com/projects/data-analysis/excel-product-data-formatting",
+      "title": "Excel商品数据整理与格式化",
+      "summary": "整理商品、库存或研究数据，统一表格格式，添加公式、排序与筛选。具体数据量待确认。",
+      "pool": "cash",
+      "category": "data",
+      "region": "线上 · 中国大陆资格待确认",
+      "pay": {
+        "type": "fixed",
+        "terms": "印度卢比750至1250元每小时，竞标预算，非已约定报酬"
+      },
+      "deadline": null,
+      "status": "uncertain",
+      "evidence": "原页显示开放竞标、剩余5天、42份提案；精确截止时刻、付款保障、大陆提现及AI许可未知。"
+    }
+  ]
+}
