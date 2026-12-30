@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-30",
+  "producer": "dot",
+  "run_id": "daily-recovery",
+  "outcome": "partial",
+  "channels": [
+    "ai-zhibao.cn",
+    "1zj.com",
+    "meetguang.com",
+    "feng.ifeng.com",
+    "ishejishi.com"
+  ],
+  "note": "原晨报已生成但未读取协议或交接；本轮仅复核晨报3项并完成同修订历史查重，未重跑全量搜索。",
+  "items": [
+    {
+      "url": "https://ai-zhibao.cn/web/tasks/market/101110",
+      "same_as": null,
+      "title": "青岛餐饮门店营业数据月度统计与下月预测",
+      "summary": "清洗三家门店12个月流水，交付明细、月度汇总、可运行脚本及带误差范围的预测报告。预计周期5天。",
+      "pool": "cash",
+      "category": "data",
+      "region": "中国大陆 · 远程资格待确认",
+      "pay": {
+        "type": "fixed",
+        "terms": "人民币4300元历史展示预算，未核实实际结算"
+      },
+      "deadline": "2027-01-08",
+      "status": "closed",
+      "checked_at": "2026-12-30T02:55:40Z",
+      "evidence": "原任务页已标记已完成并明确停止招募；历史截止日期保留，不代表仍可参与或已实际支付。"
+    },
+    {
+      "url": "https://m.1zj.com/2026/xuanchuan_1222/133187.html",
+      "same_as": null,
+      "title": "桃花冲旅游度假区广告语征集",
+      "summary": "围绕湖北英山桃花冲生态康养和山居度假，单条12字以内、含桃花冲元素，可附创意阐释；免费，邮件投稿。获奖及入选作品主办方享永久使用权。",
+      "pool": "prize",
+      "category": "writing",
+      "region": "中国大陆 · 线上",
+      "pay": {
+        "type": "prize",
+        "terms": "人民币采用奖2000元1名，另有非现金入围权益"
+      },
+      "deadline": "2027-01-20",
+      "status": "uncertain",
+      "checked_at": "2026-12-30T02:55:40Z",
+      "evidence": "全球征集网完整转载桃花冲景区管理处12月21日署名公告，拾光独立转载一致；尚未取得官方发布原页，AI许可未明确。"
+    },
+    {
+      "url": "https://feng.ifeng.com/c/8ymE8x9WPhL",
+      "same_as": null,
+      "title": "宜春市AIGC新原创大赛",
+      "summary": "城市文明及旅游康养赛道征集AI辅助原创海报、文字或视频，按赛道提交创作说明及提示词或分镜；作品需标注AI，真实人物或事迹须授权，史实及康养知识须准确。",
+      "pool": "prize",
+      "category": "creative",
+      "region": "中国大陆 · 线上",
+      "pay": {
+        "type": "prize",
+        "terms": "人民币转载附件列海报/图片一等奖1500元、视频一等奖5000元；正式奖项文件待核"
+      },
+      "deadline": "2027-01-03",
+      "status": "uncertain",
+      "checked_at": "2026-12-30T02:55:40Z",
+      "evidence": "凤凰大风号转载宜春市融媒体中心出品的公告，确认全民征集、截止及奖金；设计师聚合站转载细则列奖项，尚未独立核实官方完整附件、具体费用及报名表。"
+    }
+  ]
+}
