@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-31",
+  "producer": "dot",
+  "run_id": "daily-recovery",
+  "outcome": "partial",
+  "channels": [
+    "weibo.com",
+    "seko.sensetime.com",
+    "ameriburn.org",
+    "entr.win"
+  ],
+  "note": "原晨报实际检索完成但覆盖不足，GitHub仓库读取及收件未执行。本轮仅复核其3条公开候选，未重做现金流池或长期资产池；线上历史索引与main固定SHA一致，已完整查重。",
+  "items": [
+    {
+      "url": "https://weibo.com/2/detail/5377191586039795",
+      "same_as": null,
+      "title": "微博AI再现中国之美创意大赛",
+      "summary": "历史演绎、遗迹重现、大美中国三个方向；微博发布30秒以上、至少720P的原创AI视频，附提示词或工作流及30字以上介绍，添加主话题与赛道话题。",
+      "pool": "prize",
+      "category": "creative",
+      "region": "中国大陆 · 线上",
+      "pay": {
+        "type": "prize",
+        "terms": "人民币：全场3项各2万元，赛道9项各5000元；每周人气奖200元。"
+      },
+      "deadline": "2027-01-16",
+      "status": "open",
+      "checked_at": "2026-12-31T02:55:52Z",
+      "evidence": "微博AI官方12月17日公告列明起止日期、投稿方式和现金奖；完整活动配图的资格与授权条款仍需核对，不代表已确认个人参赛资格。"
+    },
+    {
+      "url": "https://seko.sensetime.com/activity/2122538699402305537",
+      "same_as": null,
+      "title": "京彩羊溢·新年有好戏 羊年AI视频创作征集",
+      "summary": "北京日报与商汤Seko联合征集北京年俗或新春主题AI影片。全国个人及团队可参赛，按赛道满足成片时长，至少70%主体画面须由Seko生成；公开发布于指定社媒并回填，保持可访问至奖金发放。",
+      "pool": "prize",
+      "category": "creative",
+      "region": "中国大陆 · 线上",
+      "pay": {
+        "type": "prize",
+        "terms": "人民币税前总奖池66000元，20席：1名20000、3名6000、6名3000、10名1000元。"
+      },
+      "deadline": "2027-01-10",
+      "status": "open",
+      "checked_at": "2026-12-31T02:55:52Z",
+      "evidence": "直读主办方活动页HTTP 200，确认北京时间1月10日23:59截稿、奖励、资格、工具占比和版权；播放量、点赞及粉丝量不计入评分。指定工具成本未核实。"
+    },
+    {
+      "url": "https://www.ameriburn.org/prevention/national-burn-awareness-week/social-media-video-award",
+      "same_as": null,
+      "title": "美国烧伤协会2027烧伤预防科普视频奖",
+      "summary": "征集不超过1分钟的户外休闲场所烧伤预防科普视频；通过主办方平台提交和权利声明，活动周需社媒公开分享。官网截止为美国中部时间1月19日23:59，对应北京时间1月20日13:59。",
+      "pool": "prize",
+      "category": "creative",
+      "region": "美国 · 线上（国际资格待核）",
+      "pay": {
+        "type": "prize",
+        "terms": "最高获奖者500美元酬金。"
+      },
+      "deadline": "2027-01-20",
+      "status": "uncertain",
+      "checked_at": "2026-12-31T02:55:52Z",
+      "evidence": "美国烧伤协会官网明确奖金、时长和截止；中国大陆参赛资格、AI许可及跨境领奖条件未明确，不宜据此直接投入制作。"
+    }
+  ]
+}
