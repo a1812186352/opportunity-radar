@@ -1,0 +1,30 @@
+{
+  "outcome": "partial",
+  "channels": [
+    "freelancer.com"
+  ],
+  "note": "首条核验：具体开放竞标需求，资格和结算待确认。",
+  "items": [
+    {
+      "url": "https://www.freelancer.com/projects/data-analysis/excel-numeric-data-entry-cleanup-40888030",
+      "same_as": null,
+      "title": "Excel 数值数据录入与清洗",
+      "summary": "合并表格和扫描表单，核对缺失与重复，按模板交付Excel及异常处理摘要。AI可辅助识别、清洗脚本和校验；人工需确认数据授权及抽检。",
+      "pool": "cash",
+      "category": "data",
+      "region": "海外 · 远程",
+      "pay": {
+        "type": "fixed",
+        "terms": "竞标时薪750–1250印度卢比，非已约定收入"
+      },
+      "deadline": null,
+      "status": "uncertain",
+      "checked_at": "2027-01-01T01:53:13Z",
+      "evidence": "公开项目40888030显示开放竞标；不同语言页面显示1至47份报价，较新页面为47份。大陆收款、费用、付款保障及AI许可未核实。"
+    }
+  ],
+  "schema_version": 1,
+  "date": "2027-01-01",
+  "producer": "chatgpt",
+  "run_id": "first"
+}
