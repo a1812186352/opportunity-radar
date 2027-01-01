@@ -1,0 +1,58 @@
+{
+  "outcome": "partial",
+  "channels": [
+    "freelancer.com",
+    "hunantoday.cn",
+    "seiguan.com",
+    "zjmtcn.com",
+    "ai-zhibao.cn",
+    "github.com",
+    "grants.watch",
+    "taptap.cn",
+    "lehezhuan.com",
+    "cnyisai.com",
+    "bjd.com.cn",
+    "ishejishi.com"
+  ],
+  "note": "去重或旧快照 1，待核对 0。三池及设计、悬赏均有检索，资格、收款、征稿及资助原页覆盖不足。历史快照不可读，青岛原页确认停止招募，交由Actions查重。",
+  "items": [
+    {
+      "url": "https://www.hunantoday.cn/news/xhn/202612/34503003.html",
+      "same_as": null,
+      "title": "南岳祝融IP形象暨短剧征集",
+      "summary": "个人可免费参加。IP主视觉、优先三视图及200–500字说明，或至少60秒短剧。每类最多3件。专家60%、网络投票40%。获奖IP需授予永久独占许可。",
+      "pool": "prize",
+      "category": "creative",
+      "region": "中国大陆 · 湖南 · 线上",
+      "pay": {
+        "type": "prize",
+        "terms": "每类金奖人民币20000元、银奖5000元、铜奖3000元，各1名"
+      },
+      "deadline": "2027-01-15",
+      "status": "uncertain",
+      "checked_at": "2027-01-01T01:53:13Z",
+      "evidence": "新湖南12月13日刊载征集全文，赛观及征集码头转载支持奖金及截止日期；转载投稿入口有差异，AI许可未确认。"
+    },
+    {
+      "url": "https://ai-zhibao.cn/web/tasks/market/101110",
+      "same_as": null,
+      "title": "青岛餐饮门店营业数据月度统计与下月预测",
+      "summary": "清洗三家门店12个月POS及外卖数据，交付规范明细、Python或R统计脚本、月度指标及预测报告，含两种预测方法对比和至少20条原始记录抽检。历史预计周期5天。",
+      "pool": "cash",
+      "category": "data",
+      "region": "中国大陆 · 青岛 · 远程",
+      "pay": {
+        "type": "fixed",
+        "terms": "历史展示竞标预算人民币4300元，不代表实际付款"
+      },
+      "deadline": "2027-01-08",
+      "status": "closed",
+      "checked_at": "2027-01-01T01:53:13Z",
+      "evidence": "原始任务页明确显示已完成及当前任务已停止招募，仍显示4300元预算；历史截止日期沿用原记录。未核实实际收款。"
+    }
+  ],
+  "schema_version": 1,
+  "date": "2027-01-01",
+  "producer": "chatgpt",
+  "run_id": "daily"
+}
