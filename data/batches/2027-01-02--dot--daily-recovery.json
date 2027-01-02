@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "date": "2027-01-02",
+  "producer": "dot",
+  "run_id": "daily-recovery",
+  "outcome": "partial",
+  "channels": [
+    "itch.io"
+  ],
+  "note": "当日晨报列12项线索，原首条已入库，但未创建日报；仅复核晨报中3个独立Game Jam及完整历史，不代表全量日报。",
+  "items": [
+    {
+      "url": "https://itch.io/jam/duomika-ai-game-jam-2",
+      "same_as": null,
+      "title": "Duomika AI Game Jam #2",
+      "summary": "AI辅助HTML5浏览器游戏创作；需在itch.io及Duomika同时提交免费可玩网页版，作者保留版权。提交期页面为1月12日00:00至26日23:59（UTC，折合北京时间27日07:59）。",
+      "pool": "prize",
+      "category": "games",
+      "region": "全球线上；主办方列明人民币付款",
+      "pay": {
+        "type": "prize",
+        "terms": "美元100总奖金；前三名50/30/20美元。公告称3个工作日内PayPal、Wise或人民币微信/支付宝支付。"
+      },
+      "deadline": "2027-01-27",
+      "status": "open",
+      "checked_at": "2027-01-02T02:55:00Z",
+      "evidence": "主办方itch.io活动页列明赛期、全球参与、免费报名、AI许可、双平台提交、奖金及人民币付款方式；页面显示53人加入，付款尚未有独立实际到账证明。"
+    },
+    {
+      "url": "https://itch.io/jam/forbidden-finds-fighting-games",
+      "same_as": null,
+      "title": "Forbidden Finds Jam #1：格斗游戏开发赛",
+      "summary": "免费个人或2–4人组队；提交2026年或赛事期间制作的浏览器可玩格斗游戏或Demo。AI辅助需披露，保留作者权利。北京时间1月3日02:00至17日02:00提交。",
+      "pool": "prize",
+      "category": "games",
+      "region": "全球线上；当地资格及大陆收款待核",
+      "pay": {
+        "type": "prize",
+        "terms": "美元100总奖金；前三名60/30/10美元。核实领奖信息后14天内PayPal支付，不能收款可询替代方式。"
+      },
+      "deadline": "2027-01-17",
+      "status": "uncertain",
+      "checked_at": "2027-01-02T02:55:00Z",
+      "evidence": "主办方规则列明太平洋时间赛期、免费参加、AI披露、浏览器格式及奖金；当地规则适用且大陆实际收款方式未核实。页面276人加入。"
+    },
+    {
+      "url": "https://itch.io/jam/quebles-jam-2027",
+      "same_as": null,
+      "title": "Queble's Jam 2027",
+      "summary": "八天创作新游戏；任意引擎及团队规模，主要代码和素材须赛期内自制，禁止生成式AI及将赛外游戏换皮参赛。北京时间1月10日04:00至18日04:00提交。",
+      "pool": "prize",
+      "category": "games",
+      "region": "线上；大陆现金收款待核",
+      "pay": {
+        "type": "prize",
+        "terms": "第一名美元100，可经PayPal或Venmo支付，也可选Steam礼品卡；其余奖项非现金。"
+      },
+      "deadline": "2027-01-18",
+      "status": "uncertain",
+      "checked_at": "2027-01-02T02:55:00Z",
+      "evidence": "主办方itch.io规则明确赛期、奖金、禁止生成式AI、著作权不变；大陆实际收款尚未核实，页面1410人加入。"
+    }
+  ]
+}
