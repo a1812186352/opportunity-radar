@@ -1,0 +1,30 @@
+{
+  "outcome": "partial",
+  "channels": [
+    "itch.io"
+  ],
+  "note": "首条核验；收款资格待确认，继续扩展检索。",
+  "items": [
+    {
+      "url": "https://itch.io/jam/slapjam-ai-5",
+      "same_as": null,
+      "title": "Slapjam #5 竖屏浏览器 AI 游戏开发赛",
+      "summary": "48小时内制作竖屏触控HTML5游戏，允许个人、团队及AI工具。北京时间1月29日23时至31日23时提交。",
+      "pool": "prize",
+      "category": "games",
+      "region": "全球线上；大陆收款待核",
+      "pay": {
+        "type": "prize",
+        "terms": "美元500总奖金；第一名150美元，另设主题奖125美元"
+      },
+      "deadline": "2027-01-31",
+      "status": "uncertain",
+      "checked_at": "2027-01-02T01:50:21Z",
+      "evidence": "主办方itch.io赛事页列明赛期、奖金、交付格式及AI许可，页面327人加入；大陆收款方式未核实。"
+    }
+  ],
+  "schema_version": 1,
+  "date": "2027-01-02",
+  "producer": "chatgpt",
+  "run_id": "first"
+}
